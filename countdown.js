@@ -26,7 +26,7 @@ class LaunchCountdown {
     container.innerHTML = `
             <div class="countdown-header">
                 <h3 class="ff-sans-cond uppercase letter-spacing-2 text-accent">Next Launch</h3>
-                <p class="countdown-label">Mission to Mars • SpaceX Endeavor</p>
+                <p class="countdown-label">Mission to Mars • Stellar Voyages Meridian</p>
             </div>
             <div class="countdown-display">
                 <div class="countdown-unit">

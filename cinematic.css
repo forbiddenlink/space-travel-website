@@ -332,7 +332,7 @@ main,
     drop-shadow(0 0 30px hsl(var(--clr-accent) / 0.25));
 }
 
-/* holographic pedestal glow behind the (transparent) astronaut cutout */
+/* holographic pedestal glow behind the (transparent) crew cutout */
 .grid-container--crew > picture::after {
   content: "";
   position: absolute;

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Meet your space crew: Commander Douglas Hurley, Mission Specialist Mark Shuttleworth, Pilot Victor Glover, and Flight Engineer Anousheh Ansari.">
-  <meta name="keywords" content="space crew, astronauts, space tourism crew, Douglas Hurley, Mark Shuttleworth, Victor Glover, Anousheh Ansari">
+  <meta name="description" content="Meet your space crew: Commander Naledi Brandvold, Mission Specialist Emeka Lindqvist, Pilot Ximena Dobrowolski, and Flight Engineer Dae-jung Kessler.">
+  <meta name="keywords" content="space crew, space tourism crew, Naledi Brandvold, Emeka Lindqvist, Ximena Dobrowolski, Dae-jung Kessler">
   <meta name="author" content="Space Tourism">
   <meta name="theme-color" content="#0B0D17">
   
@@ -32,7 +32,7 @@
   <!-- Preload critical assets -->
   <link rel="preload" href="./assets/shared/logo.svg" as="image">
   <link rel="preload" href="index.css" as="style">
-  <link rel="preload" href="./assets/crew/image-douglas-hurley.webp" as="image" type="image/webp">
+  <link rel="preload" href="./assets/crew/crew-naledi-brandvold.svg" as="image" type="image/svg+xml">
   
   <!-- Self-hosted fonts -->
   <link rel="preload" href="/fonts/bellefair-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -89,63 +89,50 @@
     <article class="crew-details flow" id="commander-tab" role="tabpanel" tabindex="0">
       <header class="flow flow--space-small">
         <h2 class="fs-600 ff-serif uppercase">Commander</h2>
-        <p class="fs-700 uppercase ff-serif">Douglas Hurley</p>
+        <p class="fs-700 uppercase ff-serif">Naledi Brandvold</p>
       </header>
-      <p>Douglas Gerald Hurley is an American engineer, former Marine Corps pilot 
-      and former NASA astronaut. He launched into space for the third time as 
-      commander of Crew Dragon Demo-2.</p>
+      <p>Naledi Brandvold leads every Stellar Voyages Meridian flight. A former test-flight instructor and long-haul cargo captain, she has logged more than two decades in command seats and is known for calm, plain-spoken briefings. She has commanded six Meridian crossings.</p>
     </article> 
     
     <!-- mission specialist -->
     <article hidden class="crew-details flow" id="mission-tab" role="tabpanel" tabindex="0">
       <header class="flow flow--space-small">
         <h2 class="fs-600 ff-serif uppercase">Mission Specialist</h2>
-        <p class="fs-700 uppercase ff-serif">Mark Shuttleworth</p>
+        <p class="fs-700 uppercase ff-serif">Emeka Lindqvist</p>
       </header>
-      <p>Mark Richard Shuttleworth is the founder and CEO of Canonical, the company behind
-        the Linux-based Ubuntu operating system. Shuttleworth became the first South
-        African to travel to space as a space tourist.</p>
+      <p>Emeka Lindqvist is the Meridian mission specialist, responsible for guest experience, onboard science kits and the cabin schedule. Trained in materials science, he runs the zero-gravity orientation sessions and keeps the flight log.</p>
     </article> 
     
     <!-- pilot -->
     <article hidden class="crew-details flow" id="pilot-tab" role="tabpanel" tabindex="0">
       <header class="flow flow--space-small">
         <h2 class="fs-600 ff-serif uppercase">Pilot</h2>
-        <p class="fs-700 uppercase ff-serif">Victor Glover</p>
+        <p class="fs-700 uppercase ff-serif">Ximena Dobrowolski</p>
       </header>
-      <p>Pilot on the first operational flight of the SpaceX Crew Dragon to the
-        International Space Station. Glover is a commander in the U.S. Navy where
-        he pilots an F/A-18. He was a crew member of Expedition 64, and served as a
-        station systems flight engineer.</p>
+      <p>Ximena Dobrowolski is first pilot on the Meridian, handling navigation, docking and landing. She came to Stellar Voyages from a career in high-altitude survey flying and holds the company record for smoothest Mars approach.</p>
     </article> 
     
     <!-- engineer -->
     <article hidden class="crew-details flow" id="crew-tab" role="tabpanel" tabindex="0">
       <header class="flow flow--space-small">
         <h2 class="fs-600 ff-serif uppercase">Flight Engineer</h2>
-        <p class="fs-700 uppercase ff-serif">Anousheh Ansari</p>
+        <p class="fs-700 uppercase ff-serif">Dae-jung Kessler</p>
       </header>
-      <p>Anousheh Ansari is an Iranian American engineer and co-founder of Prodea Systems.
-        Ansari was the fourth self-funded space tourist, the first self-funded woman to
-        fly to the ISS, and the first Iranian in space.</p>
+      <p>Dae-jung Kessler is the Meridian flight engineer, in charge of life support, power and propulsion systems. A systems engineer by training, he leads the pre-flight inspection and is the person you want nearby when anything beeps.</p>
     </article> 
     
     
     <picture id="commander-image">
-      <source srcset="assets/crew/image-douglas-hurley.webp" type="image/webp">
-      <img src="assets/crew/image-douglas-hurley.png" alt="Douglas Hurley" width="568" height="712" loading="eager" fetchpriority="high">
+      <img src="assets/crew/crew-naledi-brandvold.svg" alt="Crew silhouette with initials, Naledi Brandvold" width="568" height="712" loading="eager" fetchpriority="high">
     </picture>
     <picture hidden id="mission-image">
-      <source srcset="assets/crew/image-mark-shuttleworth.webp" type="image/webp">
-      <img src="assets/crew/image-mark-shuttleworth.png" alt="Mark Shuttleworth" width="568" height="712" loading="lazy">
+      <img src="assets/crew/crew-emeka-lindqvist.svg" alt="Crew silhouette with initials, Emeka Lindqvist" width="568" height="712" loading="lazy">
     </picture>
     <picture hidden id="pilot-image">
-      <source srcset="assets/crew/image-victor-glover.webp" type="image/webp">
-      <img src="assets/crew/image-victor-glover.png" alt="Victor Glover" width="568" height="712" loading="lazy">
+      <img src="assets/crew/crew-ximena-dobrowolski.svg" alt="Crew silhouette with initials, Ximena Dobrowolski" width="568" height="712" loading="lazy">
     </picture>
     <picture hidden id="crew-image">
-      <source srcset="assets/crew/image-anousheh-ansari.webp" type="image/webp">
-      <img src="assets/crew/image-anousheh-ansari.png" alt="Anousheh Ansari" width="568" height="712" loading="lazy">
+      <img src="assets/crew/crew-daejung-kessler.svg" alt="Crew silhouette with initials, Dae-jung Kessler" width="568" height="712" loading="lazy">
     </picture>
   </main>
   
