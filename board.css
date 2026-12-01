@@ -207,33 +207,35 @@ body.home {
   }
 }
 
-.col-delay {
-  display: none;
-}
-@media (min-width: 45em) {
-  .col-delay {
-    display: table-cell;
-  }
-}
 @media (max-width: 35rem) {
   .board td,
   .board th {
-    padding-inline: 0.5rem;
+    padding-inline: 0.375rem;
   }
   .board td {
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
+  }
+  .board th {
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    vertical-align: bottom;
   }
   .board th:nth-child(1) {
-    width: 30%;
+    width: 29%;
   }
   .board th:nth-child(2) {
-    width: 36%;
+    width: 30%;
   }
-  .board th:nth-child(5) {
-    width: 12%;
+  .board th:nth-child(3) {
+    width: 20%;
+  }
+  .board th:nth-child(5),
+  .board td.row-go {
+    display: none;
   }
   .board .dest {
-    font-size: 1.375rem;
+    font-size: 1.25rem;
   }
 }
 
