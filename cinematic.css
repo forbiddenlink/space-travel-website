@@ -431,8 +431,6 @@ main,
 
 .primary-navigation {
   background: hsl(230 45% 5% / 0.35);
-  -webkit-backdrop-filter: blur(2rem) saturate(140%);
-  backdrop-filter: blur(2rem) saturate(140%);
   border-block: 1px solid hsl(var(--clr-white) / 0.06);
 }
 .primary-navigation a::after {
@@ -519,4 +517,62 @@ main,
 /* If JS never runs, don't leave the page hidden behind letterbox bars */
 .no-js .cine-bar {
   display: none;
+}
+
+/* ------------------------------------------------------------
+   8. Flat top bar, tap targets, Saira widths (last in the cascade on every page)
+   ------------------------------------------------------------ */
+
+.primary-navigation {
+  background: transparent;
+}
+.primary-navigation a {
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+}
+.faq-contact-link,
+.site-footer a {
+  display: inline-block;
+  min-height: 24px;
+}
+.carousel-indicators .indicator {
+  box-sizing: content-box;
+  padding: 6px;
+  background-clip: content-box;
+}
+.dot-indicators > * {
+  box-sizing: content-box;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+}
+@media (max-width: 35rem) {
+  .primary-navigation {
+    background: hsl(var(--clr-dark));
+    border-left: 1px solid hsl(var(--clr-white) / 0.15);
+  }
+  .primary-navigation a {
+    min-height: 44px;
+  }
+}
+
+/* Saira width axis: wide for headings, condensed for labels */
+.ff-serif {
+  font-stretch: 118%;
+  font-weight: 600;
+}
+.ff-sans-cond {
+  font-stretch: 75%;
+  font-weight: 500;
+}
+
+/* One fixed track: the footer's auto-fit grid otherwise stretches the body track to 960px at 390 */
+body {
+  grid-template-columns: 100%;
+}
+
+/* section eyebrow numbers: full orange, not 55% (4.5:1 on void) */
+.numbered-title span {
+  color: hsl(var(--clr-accent));
 }

@@ -194,3 +194,12 @@ if (document.readyState === 'loading') {
     initializeTabs();
     initializeSwipeGestures();
 }
+// Deep link from the home departure board: destination.html#mars opens the Mars tab.
+// Waits for load so the planet script has attached its tab listeners.
+const openTabFromHash = () => {
+  const id = window.location.hash.slice(1)
+  if (!id) return
+  const tab = document.querySelector(`[role="tab"][aria-controls="${CSS.escape(id)}-tab"]`)
+  if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click()
+}
+window.addEventListener('load', openTabFromHash)

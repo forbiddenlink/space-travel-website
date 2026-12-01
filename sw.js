@@ -3,8 +3,8 @@
  * Enables offline functionality and caching
  */
 
-const CACHE_NAME = 'space-tourism-v2'
-const RUNTIME_CACHE = 'space-tourism-runtime-v2'
+const CACHE_NAME = 'space-tourism-v3'
+const RUNTIME_CACHE = 'space-tourism-runtime-v3'
 
 // Assets to cache on install
 const STATIC_ASSETS = [
@@ -18,6 +18,7 @@ const STATIC_ASSETS = [
   '/index.css',
   '/booking.css',
   '/features.css',
+  '/board.css',
   '/navigation.js',
   '/tabs.js',
   '/transitions.js',

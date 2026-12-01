@@ -1,39 +1,27 @@
-/* Self-hosted fonts (latin subset, woff2). Replaces the render-blocking
-   Google Fonts request. Preload bellefair-400 + barlow-400 in the HTML head so
-   the display type and body copy are ready at first paint (no swap reflow). */
+/* Self-hosted variable fonts (latin subset, woff2). Saira carries the display type:
+   its width axis gives wide headings (125%) and condensed board rows (75%). Preload
+   saira-var and instrumentsans-var in the HTML head so first paint has no swap reflow. */
 
 @font-face {
-  font-family: "Bellefair";
+  font-family: "Saira";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 500 800;
+  font-stretch: 75% 125%;
   font-display: swap;
-  src: url("/fonts/bellefair-400.woff2") format("woff2");
+  src: url("/fonts/saira-var.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Barlow";
+  font-family: "Instrument Sans";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 600;
+  font-stretch: 100%;
   font-display: swap;
-  src: url("/fonts/barlow-400.woff2") format("woff2");
+  src: url("/fonts/instrumentsans-var.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Barlow";
+  font-family: "Geist Mono";
   font-style: normal;
-  font-weight: 700;
+  font-weight: 400 600;
   font-display: swap;
-  src: url("/fonts/barlow-700.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Barlow Condensed";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/barlowcondensed-400.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Barlow Condensed";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/barlowcondensed-700.woff2") format("woff2");
+  src: url("/fonts/geistmono-var.woff2") format("woff2");
 }
