@@ -331,7 +331,6 @@
   border: 1px solid hsl(var(--clr-white) / 0.1);
   border-radius: 1.5rem;
   padding: 3rem;
-  backdrop-filter: blur(10px);
 }
 
 .stars {

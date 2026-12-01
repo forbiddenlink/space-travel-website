@@ -1,0 +1,347 @@
+/* Departure board: the home page's signature object, plus the flat (no glass) top bar
+   and the tap-target fixes. Loaded after index.css. Hairline 1px rules, square corners. */
+
+:root {
+  --void: #0a0f1c;
+  --panel: #121a2e;
+  --panel-hi: #1c2742;
+  --bone: #e9e4d8;
+  --muted: #aeb6c6;
+  --orange: #ff6a2b;
+  /* one tint per destination; every one is 4.5:1 or better on void, panel and panel-hi */
+  --moon: #b8c4d0;
+  --mars: #e8734d; /* brief #D9603B lightened, same hue, so it clears 4.5:1 on panel-hi */
+  --europa: #7fc8e8;
+  --titan: #e0a94a;
+  --rule: 1px solid #2a3552;
+  --ff-board: "Saira", sans-serif;
+  --ff-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+/* ---- home: no photo, just the starfield ---- */
+body.home {
+  background-image: none;
+  background-color: var(--void);
+}
+
+.board-main {
+  width: min(80rem, 100%);
+  margin-inline: auto;
+  padding: 1rem clamp(1rem, 4vw, 3rem) 0;
+  position: relative;
+}
+.board-kicker {
+  font: 500 0.8125rem / 1.6 var(--ff-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+.board-kicker b {
+  color: var(--orange);
+  font-weight: 500;
+}
+.board-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: 1.5rem;
+}
+.board-head h1 {
+  font: 700 clamp(2.5rem, 6vw, 4rem) / 1 var(--ff-board);
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--bone);
+}
+.board-head p {
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+.board-book {
+  font: 700 1rem / 1 var(--ff-board);
+  font-stretch: 75%;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--orange);
+  color: var(--void);
+  border: 0;
+  border-radius: 2px;
+  padding: 1rem 1.75rem;
+  min-height: 48px;
+  cursor: pointer;
+}
+.board-book:hover {
+  background: var(--bone);
+}
+.board-book:focus-visible,
+.row-link:focus-visible {
+  outline: 3px solid var(--bone);
+  outline-offset: 3px;
+}
+
+.board-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+@media (min-width: 62em) {
+  .board-wrap {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: 2rem;
+  }
+}
+
+.board {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: var(--rule);
+  table-layout: fixed;
+}
+.board th {
+  font: 500 0.75rem / 1 var(--ff-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--muted);
+  padding: 0.875rem 1rem;
+  border-bottom: var(--rule);
+}
+.board td {
+  padding: 0;
+  border-bottom: var(--rule);
+  height: 4.25rem;
+  padding-inline: 1rem;
+  font: 500 clamp(1rem, 1.6vw, 1.25rem) var(--ff-mono);
+  color: var(--bone);
+  white-space: nowrap;
+}
+.board tr.row {
+  position: relative;
+  transition: background 150ms;
+}
+.board tr.row:hover,
+.board tr.row:focus-within {
+  background: var(--panel-hi);
+}
+.board tr.row:last-child td {
+  border-bottom: 0;
+}
+.board .dest {
+  font: 700 clamp(1.5rem, 3vw, 2.25rem) var(--ff-board);
+  font-stretch: 75%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tint);
+}
+.row-link {
+  color: inherit;
+  text-decoration: none;
+}
+.row-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.row-go {
+  text-align: right;
+  color: var(--orange);
+}
+.board .row-go::after {
+  content: "\2192";
+}
+.row[data-dest="moon"] {
+  --tint: var(--moon);
+}
+.row[data-dest="mars"] {
+  --tint: var(--mars);
+}
+.row[data-dest="europa"] {
+  --tint: var(--europa);
+}
+.row[data-dest="titan"] {
+  --tint: var(--titan);
+}
+
+/* split-flap: every character flips in, staggered; hover flips the row again */
+.flaps {
+  display: inline-block;
+  white-space: pre;
+}
+.flap {
+  display: inline-block;
+  min-width: 0.6ch;
+  transform-origin: 50% 50%;
+}
+.board.is-live .flap {
+  animation: flap-in 420ms calc(var(--i) * 38ms) both;
+}
+.board.is-live .row:hover .flap {
+  animation: flap-hover 420ms calc(var(--i) * 25ms) both;
+}
+@keyframes flap-in {
+  0% {
+    transform: rotateX(-90deg);
+    opacity: 0;
+  }
+  60% {
+    transform: rotateX(25deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(0);
+  }
+}
+@keyframes flap-hover {
+  0% {
+    transform: rotateX(-90deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: rotateX(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 35rem) {
+  .board td,
+  .board th {
+    padding-inline: 0.375rem;
+  }
+  .board td {
+    font-size: 0.75rem;
+  }
+  .board th {
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    vertical-align: bottom;
+  }
+  .board th:nth-child(1) {
+    width: 29%;
+  }
+  .board th:nth-child(2) {
+    width: 30%;
+  }
+  .board th:nth-child(3) {
+    width: 20%;
+  }
+  .board th:nth-child(5),
+  .board td.row-go {
+    display: none;
+  }
+  .board .dest {
+    font-size: 1.25rem;
+  }
+}
+
+/* ---- log trajectory ---- */
+.trajectory {
+  background: var(--void);
+  border: var(--rule);
+  padding: 1rem;
+}
+.trajectory h2 {
+  font: 500 0.75rem / 1 var(--ff-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+.trajectory svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tj-axis {
+  stroke: #3a4768;
+  stroke-width: 1;
+}
+.tj-tick text,
+.tj-earth {
+  font: 500 10px var(--ff-mono);
+  fill: var(--muted);
+}
+.tj-dot {
+  stroke-width: 1;
+  fill: var(--void);
+  transition: fill 150ms;
+}
+.tj-name {
+  font: 700 15px var(--ff-board);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tj-leader {
+  stroke-width: 1;
+  opacity: 0.5;
+}
+.tj-moon {
+  color: var(--moon);
+}
+.tj-mars {
+  color: var(--mars);
+}
+.tj-europa {
+  color: var(--europa);
+}
+.tj-titan {
+  color: var(--titan);
+}
+.tj-g .tj-dot,
+.tj-g .tj-leader {
+  stroke: currentColor;
+}
+.tj-g .tj-name {
+  fill: currentColor;
+}
+.board-wrap[data-active="moon"] .tj-moon .tj-dot,
+.board-wrap[data-active="mars"] .tj-mars .tj-dot,
+.board-wrap[data-active="europa"] .tj-europa .tj-dot,
+.board-wrap[data-active="titan"] .tj-titan .tj-dot {
+  fill: currentColor;
+}
+.trajectory p {
+  margin-top: 0.5rem;
+  font: 400 0.8125rem / 1.4 var(--ff-mono);
+  color: var(--muted);
+}
+
+/* ---- cropped wordmark as the fold's floor ---- */
+.board-floor {
+  height: clamp(4.5rem, 12vw, 10rem);
+  overflow: hidden;
+  margin-top: 1.5rem;
+  pointer-events: none;
+  user-select: none;
+}
+.board-floor span {
+  display: block;
+  font: 700 clamp(4.5rem, 15vw, 13rem) / 0.82 var(--ff-board);
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--panel-hi);
+}
+
+/* ---- countdown and booking restyled flat ---- */
+body.home .countdown-container {
+  border-radius: 2px;
+  background: var(--panel);
+  border: var(--rule);
+}
+body.home .countdown-label {
+  font-family: var(--ff-board);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board.is-live .flap,
+  .board.is-live .row:hover .flap {
+    animation: none;
+  }
+}

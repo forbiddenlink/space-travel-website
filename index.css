@@ -4,15 +4,15 @@
 
 :root {
   /* colors — cinematic cut: cold deep-space void + warm ember + electric signal */
-  --clr-dark: 230 45% 5%; /* near-black page base, colder + deeper */
-  --clr-light: 231 77% 90%; /* muted lavender text (#D0D6F9, kept) */
-  --clr-white: 0 0% 100%;
-  --clr-accent: 190 90% 55%; /* electric signal cyan — interactive/data */
+  --clr-dark: 224 47% 7%; /* void ink #0A0F1C */
+  --clr-light: 218 17% 70%; /* muted text #AEB6C6 */
+  --clr-white: 45 26% 88%; /* bone #E9E4D8 */
+  --clr-accent: 18 100% 58%; /* sunrise orange #FF6A2B */
 
   /* warm accent — cinematic gold against the cold blue (CTAs, key highlights) */
   --clr-ember: 32 95% 60%;
   --clr-ember-deep: 20 90% 52%;
-  --clr-signal: 190 95% 58%; /* alias for data readouts / HUD */
+  --clr-signal: 18 100% 58%; /* alias for data readouts / HUD */
 
   /* Surface depth tokens for UI hierarchy (blue-tinted) */
   --surface-1: hsl(230 38% 8%);
@@ -30,9 +30,9 @@
   --fs-200: 0.875rem;
 
   /* font-families */
-  --ff-serif: "Bellefair", serif;
-  --ff-sans-cond: "Barlow Condensed", sans-serif;
-  --ff-sans-normal: "Barlow", sans-serif;
+  --ff-serif: "Saira", sans-serif;
+  --ff-sans-cond: "Saira", sans-serif;
+  --ff-sans-normal: "Instrument Sans", sans-serif;
 
   /* Animations */
   --transition: 300ms ease-in-out;
@@ -335,8 +335,6 @@ select {
   aspect-ratio: 1;
   text-decoration: none;
   background: hsl(var(--clr-white) / 0.1);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
   border: 2px solid hsl(var(--clr-white) / 0.1);
   transition:
     transform var(--transition),
@@ -393,8 +391,6 @@ select {
   padding: 0;
   margin: 0;
   background: hsl(var(--clr-white) / 0.05);
-  -webkit-backdrop-filter: blur(1.5rem);
-  backdrop-filter: blur(1.5rem);
 }
 
 .primary-navigation a {
@@ -1212,8 +1208,6 @@ main {
   justify-content: center;
   align-items: center;
   text-decoration: none;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
   opacity: 0;
   transform: translateY(10px);
   transition:
@@ -1358,8 +1352,6 @@ a:focus-visible {
   position: fixed;
   padding: 0.5rem 1rem;
   background: hsl(var(--clr-white) / 0.1);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
   color: hsl(var(--clr-white));
   border-radius: 4px;
   font-size: var(--fs-300);
@@ -1579,8 +1571,6 @@ a:focus-visible {
 /* Footer Styles */
 .site-footer {
   background: hsl(var(--clr-dark) / 0.95);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
   border-top: 1px solid hsl(var(--clr-white) / 0.1);
   padding: 3rem 2rem 2rem;
   margin-top: auto;
@@ -1799,8 +1789,6 @@ a,
     position: fixed;
     inset: 0;
     background: hsl(var(--clr-dark) / 0.8);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
     opacity: 0;
     transition: opacity 300ms ease;
     pointer-events: none;
@@ -2148,8 +2136,6 @@ a:focus-visible,
 /* Enhanced Glassmorphism */
 .glass-enhanced {
   background: hsl(var(--clr-white) / 0.05);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid hsl(var(--clr-white) / 0.1);
   border-radius: 16px;
 }
@@ -2224,15 +2210,11 @@ a:focus-visible,
 /* Enhanced Primary Navigation */
 .primary-navigation {
   background: hsl(var(--clr-white) / 0.04);
-  -webkit-backdrop-filter: blur(2rem) saturate(150%);
-  backdrop-filter: blur(2rem) saturate(150%);
 }
 
 /* Enhanced Large Button */
 .large-button {
   background: hsl(var(--clr-white) / 0.08);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
   border: 2px solid hsl(var(--clr-white) / 0.15);
 }
 
@@ -2336,4 +2318,9 @@ a:focus-visible,
   .custom-cursor {
     display: none !important;
   }
+}
+
+.error-links a {
+  display: inline-block;
+  min-height: 24px;
 }
