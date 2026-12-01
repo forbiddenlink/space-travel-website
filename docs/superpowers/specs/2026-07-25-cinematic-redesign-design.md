@@ -91,7 +91,7 @@ change.
 - **Mars** — Solar System Scope `2k_mars.jpg`, CC BY 4.0, same attribution.
 - **Europa** — no CC source. USGS Voyager/Galileo public-domain mosaic (184MB
   TIFF → must downsize locally to 2k JPG). Credit "public-domain source".
-- **Titan** — Cassini map JPG (PIA06411). Public domain. Credit
+- **Titan**: Cassini map JPG (PIA06411). Public domain. Credit
   "public domain". Verify 2:1 equirect before mapping.
 - Downloads require explicit user OK (stated at Phase 3 start).
 - Perf: 2k textures on mobile (4k desktop only), `setPixelRatio(min(dpr,2))`,

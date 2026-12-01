@@ -1,5 +1,5 @@
 /**
- * Crew portrait depth — the crew page's signature moment. The crew member
+ * Crew portrait depth: the crew page's signature moment. The crew member
  * portrait tilts in 3D toward the pointer over a holographic pedestal glow,
  * with a sheen that tracks the cursor. Pure CSS transforms driven by two vars
  * set here; no assets. Honors prefers-reduced-motion (no tilt).
