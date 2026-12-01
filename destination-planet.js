@@ -1,6 +1,6 @@
 /**
  * Destination 3D planet — the page's signature moment.
- * A textured sphere (real NASA / Solar System Scope maps) you can drag to
+ * A textured sphere (real public-domain / Solar System Scope maps) you can drag to
  * rotate, with a fresnel atmosphere rim and a slow ambient spin. Crossfades
  * between Moon / Mars / Europa / Titan when the destination tab changes.
  *
@@ -11,8 +11,8 @@
  *
  * Textures — see /textures + README credits:
  *   Moon, Mars: Solar System Scope (CC BY 4.0)
- *   Europa: NASA/JPL/USGS Voyager–Galileo mosaic (public domain)
- *   Titan: NASA/JPL/Space Science Institute Cassini map (public domain)
+ *   Europa: USGS Voyager–Galileo mosaic (public domain)
+ *   Titan: Cassini map (public domain)
  */
 // three + OrbitControls are dynamic-imported inside boot() so the ~550KB
 // library is code-split out of the destination page's critical render path.

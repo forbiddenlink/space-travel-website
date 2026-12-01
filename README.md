@@ -95,8 +95,8 @@ Planet textures on the interactive 3D destination globe:
 
 - **Moon, Mars**: [Solar System Scope](https://www.solarsystemscope.com/textures/), licensed
   CC BY 4.0.
-- **Europa**: NASA / JPL / USGS Voyager and Galileo global mosaic (public domain).
-- **Titan**: NASA / JPL / Space Science Institute Cassini map (public domain).
+- **Europa**: public-domain Voyager and Galileo global mosaic.
+- **Titan**: public-domain Cassini global map.
 
 3D rendering by [Three.js](https://threejs.org). Typefaces: Bellefair, Barlow, and Barlow
 Condensed via Google Fonts.
