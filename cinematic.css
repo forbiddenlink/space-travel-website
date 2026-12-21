@@ -576,3 +576,53 @@ body {
 .numbered-title span {
   color: hsl(var(--clr-accent));
 }
+
+/* ------------------------------------------------------------
+   4f. Technology 3D model stage (technology-model.js)
+   ------------------------------------------------------------ */
+
+/* sits over the JPG poster's box in the image cell, so swapping to 3D never shifts layout */
+.tech-stage {
+  grid-area: image;
+  justify-self: start;
+  align-self: start;
+  width: 0; /* technology-model.js sizes it to the visible picture */
+  height: 0;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.tech-stage #tech-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-cine);
+  cursor: grab;
+  touch-action: pan-y; /* vertical page scroll still works on touch */
+}
+.tech-stage #tech-canvas:active {
+  cursor: grabbing;
+}
+.tech-stage .planet-hint {
+  display: none;
+}
+.has-model > .tech-stage {
+  pointer-events: auto;
+  background: radial-gradient(circle at 50% 55%, hsl(var(--clr-accent) / 0.1) 0%, transparent 65%);
+}
+.has-model > .tech-stage #tech-canvas {
+  opacity: 1;
+}
+.has-model > .tech-stage .planet-hint {
+  display: block;
+}
+/* the JPG keeps its box (and the HUD frame) but fades out under the model */
+.grid-container--technology > picture img {
+  transition: opacity 600ms var(--ease-cine);
+}
+.grid-container--technology.has-model > picture img {
+  opacity: 0;
+}

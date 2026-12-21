@@ -10,6 +10,12 @@ const siteUrl = () => ({
 
 export default defineConfig({
   build: {
+    modulePreload: {
+      // technology.html's only module work (the 3D viewer) waits for a visitor interaction, so
+      // its <link rel="modulepreload"> tags only compete with the LCP image (~0.1 s, -2 Lighthouse).
+      resolveDependencies: (_url, deps, { hostId, hostType }) =>
+        hostType === 'html' && hostId.endsWith('technology.html') ? [] : deps,
+    },
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),

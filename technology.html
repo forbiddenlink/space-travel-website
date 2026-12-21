@@ -130,6 +130,11 @@
       <source srcset="assets/technology/image-space-capsule-portrait.jpg" media="(min-width: 45em)" width="515" height="527">
       <img src="assets/technology/image-space-capsule-landscape.jpg" alt="space capsule" width="768" height="310" loading="lazy">
     </picture>
+    <!-- 3D model: takes over from the JPG poster when WebGL is available and motion is allowed -->
+    <div class="tech-stage" aria-hidden="true">
+      <canvas id="tech-canvas"></canvas>
+      <span class="planet-hint">drag to rotate</span>
+    </div>
   </main>
 
   <!-- Footer -->
@@ -201,6 +206,7 @@
   <script src="enhancements.js" defer></script>
   <script src="booking.js" defer></script>
   <script src="faq.js" defer></script>
+  <script type="module" src="technology-model.js"></script>
   <script type="module" src="sentry.js"></script>
 </body>
 </html> 
