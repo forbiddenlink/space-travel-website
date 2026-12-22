@@ -110,17 +110,15 @@ async function boot() {
       side: THREE.BackSide,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
-      vertexShader: `
-        varying vec3 vN; varying vec3 vP;
-        void main(){ vN = normalize(normalMatrix * normal);
-          vec4 mv = modelViewMatrix * vec4(position,1.0); vP = mv.xyz;
-          gl_Position = projectionMatrix * mv; }`,
-      fragmentShader: `
-        uniform vec3 uColor; uniform float uPower;
-        varying vec3 vN; varying vec3 vP;
-        void main(){ vec3 v = normalize(-vP);
-          float f = pow(1.0 - max(dot(v, vN), 0.0), uPower);
-          gl_FragColor = vec4(uColor * f, f); }`,
+      vertexShader: `varying vec3 vN;varying vec3 vP;
+void main(){vN=normalize(normalMatrix*normal);
+vec4 mv=modelViewMatrix*vec4(position,1.0);vP=mv.xyz;
+gl_Position=projectionMatrix*mv;}`,
+      fragmentShader: `uniform vec3 uColor;uniform float uPower;
+varying vec3 vN;varying vec3 vP;
+void main(){vec3 v=normalize(-vP);
+float f=pow(1.0-max(dot(v,vN),0.0),uPower);
+gl_FragColor=vec4(uColor*f,f);}`,
     })
   )
   world.add(rim)
@@ -135,24 +133,23 @@ async function boot() {
       side: THREE.DoubleSide,
       depthWrite: false,
       uniforms: { uInner: { value: RING_INNER }, uOuter: { value: RING_OUTER } },
-      vertexShader: `
-        varying vec2 vL;
-        void main(){ vL = position.xy;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-      fragmentShader: `
-        precision highp float; varying vec2 vL;
-        uniform float uInner; uniform float uOuter;
-        void main(){
-          float r = length(vL);
-          if (r < uInner || r > uOuter) discard;
-          float t = (r - uInner) / (uOuter - uInner);
-          float bands = 0.5 + 0.5 * sin(r * 55.0);
-          float a = 0.30 + 0.45 * bands;
-          a *= smoothstep(0.0, 0.04, abs(t - 0.60));   // Cassini division gap
-          a *= smoothstep(0.0, 0.07, t) * smoothstep(1.0, 0.88, t);
-          vec3 col = mix(vec3(0.72,0.63,0.47), vec3(0.93,0.88,0.74), bands);
-          gl_FragColor = vec4(col, a * 0.9);
-        }`,
+      vertexShader: `varying vec2 vL;
+void main(){vL=position.xy;
+gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+      // the 0.60 smoothstep cuts the Cassini division gap
+      fragmentShader: `precision highp float;varying vec2 vL;
+uniform float uInner;uniform float uOuter;
+void main(){
+float r=length(vL);
+if(r<uInner||r>uOuter)discard;
+float t=(r-uInner)/(uOuter-uInner);
+float bands=0.5+0.5*sin(r*55.0);
+float a=0.30+0.45*bands;
+a*=smoothstep(0.0,0.04,abs(t-0.60));
+a*=smoothstep(0.0,0.07,t)*smoothstep(1.0,0.88,t);
+vec3 col=mix(vec3(0.72,0.63,0.47),vec3(0.93,0.88,0.74),bands);
+gl_FragColor=vec4(col,a*0.9);
+}`,
     })
   )
   rings.rotation.x = -0.62 // open the ring ellipse toward the camera
