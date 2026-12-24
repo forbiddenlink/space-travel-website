@@ -1,5 +1,5 @@
 import { boardRows } from './board-data.js'
-import data from './data.json'
+import { destinations } from './data.json'
 
 const W = 320
 const PAD = 14
@@ -62,7 +62,7 @@ function renderTrajectory(rows) {
 function init() {
   const wrap = document.querySelector('.board-wrap')
   if (!wrap) return
-  const rows = boardRows(data)
+  const rows = boardRows({ destinations })
   const board = wrap.querySelector('.board')
   board.innerHTML = renderBoard(rows)
   wrap.querySelector('.trajectory-svg').innerHTML = renderTrajectory(rows)
