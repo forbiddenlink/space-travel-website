@@ -1,28 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://space-travel-website-theta.vercel.app/</loc>
-    <lastmod>2025-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://space-travel-website-theta.vercel.app/destination</loc>
-    <lastmod>2025-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://space-travel-website-theta.vercel.app/crew</loc>
-    <lastmod>2025-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://space-travel-website-theta.vercel.app/technology</loc>
-    <lastmod>2025-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://space-travel-website-theta.vercel.app/</loc></url>
+  <url><loc>https://space-travel-website-theta.vercel.app/destination</loc></url>
+  <url><loc>https://space-travel-website-theta.vercel.app/destination-moon</loc></url>
+  <url><loc>https://space-travel-website-theta.vercel.app/destination-mars</loc></url>
+  <url><loc>https://space-travel-website-theta.vercel.app/destination-europa</loc></url>
+  <url><loc>https://space-travel-website-theta.vercel.app/destination-titan</loc></url>
+  <url><loc>https://space-travel-website-theta.vercel.app/crew</loc></url>
+  <url><loc>https://space-travel-website-theta.vercel.app/technology</loc></url>
+  <url><loc>https://space-travel-website-theta.vercel.app/ticket</loc></url>
 </urlset>
-

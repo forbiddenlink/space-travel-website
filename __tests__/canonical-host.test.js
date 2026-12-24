@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { renderShell } from '../shell.js'
 import { CONTACT_EMAIL, SITE_URL } from '../site.config.js'
 
 const root = join(import.meta.dirname, '..')
@@ -47,28 +48,27 @@ describe('canonical host', () => {
     expect(hard).toEqual([])
   })
 
-  const subToHub = {
-    'destination-mars.html': 'destination.html',
-    'destination-europa.html': 'destination.html',
-    'destination-titan.html': 'destination.html',
-    'crew-pilot.html': 'crew.html',
-    'crew-engineer.html': 'crew.html',
-    'crew-specialist.html': 'crew.html',
-    'technology-vehicle.html': 'technology.html',
-    'technology-spaceport.html': 'technology.html',
-    'technology-capsule.html': 'technology.html',
-  }
-  for (const [sub, hub] of Object.entries(subToHub)) {
-    // cleanUrls is on, so the .html form redirects; canonical must be the clean URL.
-    const clean = hub.replace('.html', '')
-    it(`${sub} canonicalizes to ${clean}`, () => {
-      expect(read(sub)).toContain(`<link rel="canonical" href="%SITE_URL%/${clean}">`)
-    })
-  }
+  it('gives every page its own clean canonical URL', () => {
+    const pages = readdirSync(root).filter((f) => f.endsWith('.html') && f !== '404.html')
+    for (const page of pages) {
+      const path = page === 'index.html' ? '' : page.replace('.html', '')
+      expect(read(page)).toContain(`<link rel="canonical" href="%SITE_URL%/${path}">`)
+    }
+  })
+
+  it('sends every retired page to a section that exists', () => {
+    const { redirects } = JSON.parse(read('vercel.json'))
+    expect(redirects).toHaveLength(6)
+    for (const { source, destination } of redirects) {
+      const [path, id] = destination.split('#')
+      expect(read(`${path.slice(1)}.html`), source).toContain(`id="${id}"`)
+    }
+  })
 
   it('mailto links use the real contact address', () => {
-    const mailtos = files.flatMap((f) =>
-      [...readFileSync(f, 'utf8').matchAll(/mailto:([^"'\s>]+)/g)].map((m) => m[1])
+    const pages = readdirSync(root).filter((f) => f.endsWith('.html'))
+    const mailtos = pages.flatMap((f) =>
+      [...renderShell(read(f)).matchAll(/mailto:([^"'\s>]+)/g)].map((m) => m[1])
     )
     expect(mailtos.length).toBeGreaterThan(0)
     for (const m of mailtos) expect(m).toBe(CONTACT_EMAIL)

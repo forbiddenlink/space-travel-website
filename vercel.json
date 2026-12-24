@@ -1,5 +1,37 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/crew-pilot",
+      "destination": "/crew#ximena",
+      "permanent": true
+    },
+    {
+      "source": "/crew-engineer",
+      "destination": "/crew#daejung",
+      "permanent": true
+    },
+    {
+      "source": "/crew-specialist",
+      "destination": "/crew#emeka",
+      "permanent": true
+    },
+    {
+      "source": "/technology-vehicle",
+      "destination": "/technology#launch-vehicle",
+      "permanent": true
+    },
+    {
+      "source": "/technology-spaceport",
+      "destination": "/technology#spaceport",
+      "permanent": true
+    },
+    {
+      "source": "/technology-capsule",
+      "destination": "/technology#space-capsule",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

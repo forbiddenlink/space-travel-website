@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your boarding pass for the Moon, Mars, Europa or Titan | Stellar Voyages</title>
+  <meta name="description" content="Pick a world, a real launch window and up to four passengers, then save your boarding pass as a picture. Nothing is booked, sent or stored.">
+  <link rel="canonical" href="%SITE_URL%/ticket">
+  <!--#head-->
+</head>
+<body>
+  <!--#header /ticket-->
+  <main id="main">
+    <section class="ticket">
+      <form id="ticket">
+        <h1>Your ticket</h1>
+        <fieldset>
+          <legend>Where to</legend>
+          <div class="picks">
+            <label class="pick"><input type="radio" name="to" value="moon"><span>Moon</span></label>
+            <label class="pick"><input type="radio" name="to" value="mars" checked><span>Mars</span></label>
+            <label class="pick"><input type="radio" name="to" value="europa"><span>Europa</span></label>
+            <label class="pick"><input type="radio" name="to" value="titan"><span>Titan</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Leaving</legend>
+          <div class="picks" id="windows"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Passengers</legend>
+          <div class="picks">
+            <label class="pick"><input type="radio" name="seats" value="1" checked><span>1</span></label>
+            <label class="pick"><input type="radio" name="seats" value="2"><span>2</span></label>
+            <label class="pick"><input type="radio" name="seats" value="3"><span>3</span></label>
+            <label class="pick"><input type="radio" name="seats" value="4"><span>4</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="name">Name on the pass (optional)</label>
+          <input type="text" id="name" name="name" maxlength="28" autocomplete="off">
+        </div>
+        <noscript><p>The boarding pass needs JavaScript. The <a href="/">departures board</a> works without it.</p></noscript>
+      </form>
+      <div class="pass">
+        <canvas id="pass" width="1400" height="760" role="img" aria-label="Boarding pass"></canvas>
+        <p id="summary" role="status"></p>
+        <div class="actions">
+          <button type="button" class="button" id="save">Save the pass</button>
+          <p class="note">This is a portfolio project. Nothing was booked, sent or stored.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!--#footer-->
+  <script type="module" src="/ticket.js"></script>
+</body>
+</html>
