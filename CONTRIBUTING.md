@@ -1,6 +1,6 @@
-# Contributing to Space Tourism Website
+# Contributing to Stellar Voyages
 
-Thank you for considering contributing to the Space Tourism Website! 🚀
+Thank you for considering contributing to Stellar Voyages.
 
 ## How to Contribute
 
@@ -154,5 +154,5 @@ By contributing, you agree that your contributions will be licensed under the MI
 
 ---
 
-Thank you for contributing to Space Tourism! 🌌
+Thank you for contributing.
 

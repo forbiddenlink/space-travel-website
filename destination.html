@@ -2,266 +2,43 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pick your space destination: Moon, Mars, Europa, or Titan. Learn about distances, travel times, and what makes each destination unique.">
-  <meta name="keywords" content="space destinations, moon travel, mars travel, europa, titan, space tourism">
-  <meta name="author" content="Space Tourism">
-  <meta name="theme-color" content="#0B0D17">
-  
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="%SITE_URL%/destination">
-  <meta property="og:title" content="Destinations - Space Tourism">
-  <meta property="og:description" content="Pick your space destination: Moon, Mars, Europa, or Titan.">
-  <meta property="og:image" content="%SITE_URL%/assets/og-image.png">
-
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="%SITE_URL%/destination">
-  <meta property="twitter:title" content="Destinations - Space Tourism">
-  <meta property="twitter:description" content="Pick your space destination: Moon, Mars, Europa, or Titan.">
-  <meta property="twitter:image" content="%SITE_URL%/assets/og-image.png">
-
-  <link rel="icon" type="image/svg+xml" href="./assets/shared/logo.svg">
-
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
-  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four worlds side by side: Moon, Mars, Europa, Titan | Stellar Voyages</title>
+  <meta name="description" content="Compare the Moon, Mars, Europa and Titan at their true relative sizes: weight, weather, length of day, flight time and fare.">
   <link rel="canonical" href="%SITE_URL%/destination">
-  <link rel="manifest" href="./manifest.json">
-  
-  <!-- Preload critical assets -->
-  <link rel="preload" href="./assets/shared/logo.svg" as="image">
-  <link rel="preload" href="index.css" as="style">
-  <link rel="preload" href="./assets/destination/image-moon.webp" as="image" type="image/webp">
-  
-  <!-- Self-hosted fonts -->
-  <link rel="preload" href="/fonts/saira-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/instrumentsans-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css">
-      
-  <!-- Our custom CSS -->
-  <link rel="stylesheet" href="index.css">
-  <link rel="stylesheet" href="booking.css">
-  <link rel="stylesheet" href="features.css">
-  <link rel="stylesheet" href="cinematic.css">
-  <title>Destinations - Space Tourism</title>
-  <script src="navigation.js" defer></script>
-  <script src="tabs.js" defer></script>
-  <script src="transitions.js" defer></script>
-  <script src="utils.js" defer></script>
-  <!-- PostHog Analytics -->
-  <script>
-    !((t,e)=> {var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=(i,s,a)=> {function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=(t)=> {var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=()=> u.toString(1)+".people (stub)",o="init push capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)})(document,window.posthog||[]);
-    posthog.init('phc_y15r12flE4emZrCDkAh4upaz9c2O4yAKaZ8Hb5eIUlj',{api_host:'https://us.i.posthog.com', person_profiles: 'identified_only'})
-  </script>
+  <!--#head-->
 </head>
-
-<body class="destination">
-  <a class="skip-to-content" href="#main">Skip to content</a>
-  <div id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
-  <header class="primary-header flex">
-    <div>
-      <img src="./assets/shared/logo.svg" alt="space tourism logo" class="logo" width="48" height="48">
-    </div>
-    <button class="mobile-nav-toggle" aria-controls="primary-navigation" aria-expanded="false"><span class="sr-only">Menu</span></button>
-    <nav>
-        <ul id="primary-navigation" data-visible="false" class="primary-navigation underline-indicators flex">
-            <li><a class="ff-sans-cond uppercase text-white letter-spacing-2" href="index.html"><span aria-hidden="true">00</span>Home</a>
-            <li class="active"><a class="ff-sans-cond uppercase text-white letter-spacing-2" href="destination.html"><span aria-hidden="true">01</span>Destination</a>
-            <li><a class="ff-sans-cond uppercase text-white letter-spacing-2" href="crew.html"><span aria-hidden="true">02</span>Crew</a>
-            <li><a class="ff-sans-cond uppercase text-white letter-spacing-2" href="technology.html"><span aria-hidden="true">03</span>Technology</a>
-        </ul>
-    </nav>
-  </header>
-  
-  <main id="main" class="grid-container grid-container--destination flow">
-    <h1 class="numbered-title"><span aria-hidden="true">01</span> Pick your destination</h1>
-    
-    <picture id="moon-image">
-      <source srcset="assets/destination/image-moon.webp" type="image/webp">
-      <img src="assets/destination/image-moon.png" alt="the moon" width="480" height="480" loading="eager" fetchpriority="high">
-    </picture>
-    <picture hidden id="mars-image">
-      <source srcset="assets/destination/image-mars.webp" type="image/webp">
-      <img src="assets/destination/image-mars.png" alt="the planet mars" width="480" height="480" loading="lazy">
-    </picture>
-    <picture hidden id="europa-image">
-      <source srcset="assets/destination/image-europa.webp" type="image/webp">
-      <img src="assets/destination/image-europa.png" alt="the planet europa" width="480" height="480" loading="lazy">
-    </picture>
-    <picture hidden id="titan-image">
-      <source srcset="assets/destination/image-titan.webp" type="image/webp">
-      <img src="assets/destination/image-titan.png" alt="the moon titan" width="480" height="480" loading="lazy">
-    </picture>
-
-    <!-- 3D planet — replaces the flat images when WebGL + motion are available -->
-    <div class="planet-stage" aria-hidden="true">
-      <canvas id="planet-canvas"></canvas>
-      <span class="planet-hint">drag to rotate</span>
-    </div>
-
-
-    <div class="tab-list underline-indicators flex" role="tablist" aria-label="destination list">
-        <button aria-selected="true" role="tab" aria-controls="moon-tab" class="uppercase ff-sans-cond text-accent letter-spacing-2" tabindex="0" data-image="moon-image">Moon</button>
-        <button aria-selected="false" role="tab" aria-controls="mars-tab" class="uppercase ff-sans-cond text-accent letter-spacing-2" tabindex="-1" data-image="mars-image">Mars</button>
-        <button aria-selected="false" role="tab" aria-controls="europa-tab" class="uppercase ff-sans-cond text-accent letter-spacing-2" tabindex="-1" data-image="europa-image">Europa</button>
-        <button aria-selected="false" role="tab" aria-controls="titan-tab" class="uppercase ff-sans-cond text-accent letter-spacing-2" tabindex="-1" data-image="titan-image">Titan</button>
-    </div>
-
-    <!-- The moon -->
-    <article class="destination-info flow" id="moon-tab" tabindex="0" role="tabpanel">
-      <h2 class="fs-800 uppercase ff-serif">Moon</h2>
-
-      <p>Watch your own planet shrink to a pale marble outside the window. It’s the easiest kind
-      of escape: close enough for a quick recharge, far enough to feel like leaving it all
-      behind. History waits too, at the untouched early robotic and crewed landing sites.</p>
-      
-      <div class="destination-meta flex">
-        <div>
-          <h3 class="text-accent fs-200 uppercase">Avg. distance</h3>
-          <p class="ff-serif uppercase" data-counter>384,400 km</p>
-        </div>
-        <div>
-          <h3 class="text-accent fs-200 uppercase">Est. travel time</h3>
-          <p class="ff-serif uppercase" data-counter>3 days</p>
-        </div>
-      </div>
-    </article>
-    
-    <!-- Mars -->
-    <article hidden class="destination-info flow" id="mars-tab" tabindex="0"  role="tabpanel">
-      <h2 class="fs-800 uppercase ff-serif">Mars</h2>
-
-      <p>Bring boots built for real ground. Your trail leads up Olympus Mons, the tallest
-  mountain in the solar system and two and a half times the height of Everest.
-  Consider it the ultimate hike.</p>
-      
-      <div class="destination-meta flex">
-        <div>
-          <h3 class="text-accent fs-200 uppercase">Avg. distance</h3>
-          <p class="ff-serif uppercase" data-counter>225 mil. km</p>
-        </div>
-        <div>
-          <h3 class="text-accent fs-200 uppercase">Est. travel time</h3>
-          <p class="ff-serif uppercase" data-counter>9 months</p>
-        </div>
-      </div>
-    </article>
-    
-    <!-- Europa -->
-    <article hidden class="destination-info flow" id="europa-tab" tabindex="0"  role="tabpanel">
-      <h2 class="fs-800 uppercase ff-serif">Europa</h2>
-
-      <p>Smallest of Jupiter’s four Galilean moons, Europa is one long winter. Its frozen
-  surface is built for skating, curling, hockey, or simply doing nothing at all
-  from a snug cabin window. Bring warm layers and an appetite for quiet.</p>
-      <div class="destination-meta flex">
-        <div>
-          <h3 class="text-accent fs-200 uppercase">Avg. distance</h3>
-          <p class="ff-serif uppercase" data-counter>628 mil. km</p>
-        </div>
-        <div>
-          <h3 class="text-accent fs-200 uppercase">Est. travel time</h3>
-          <p class="ff-serif uppercase" data-counter>3 years</p>
-        </div>
-      </div>
-    </article>
-    
-    <!-- Titan -->
-    <article hidden class="destination-info flow" id="titan-tab" tabindex="0"  role="tabpanel">
-      <h2 class="fs-800 uppercase ff-serif">Titan</h2>
-
-      <p>Titan is the only moon with a dense atmosphere to rival Earth’s, a strange
-  kind of home away from home, just a few hundred degrees colder. Step outside
-  and Saturn’s rings fill the sky. Few views in the solar system come close.</p>
-      
-      <div class="destination-meta flex">
-        <div>
-          <h3 class="text-accent fs-200 uppercase">Avg. distance</h3>
-          <p class="ff-serif uppercase" data-counter>1.6 bil. km</p>
-        </div>
-        <div>
-          <h3 class="text-accent fs-200 uppercase">Est. travel time</h3>
-          <p class="ff-serif uppercase" data-counter>7 years</p>
-        </div>
-      </div>
-    </article>
+<body>
+  <!--#header /destination-->
+  <main id="main">
+    <section>
+      <h1>Worlds</h1>
+      <p class="lead" style="margin-top: 1.5rem">Drawn to the same scale.</p>
+      <ul class="scale">
+        <li style="--d: 6779"><a href="/destination-mars" data-world="mars"><img src="/worlds/globe-mars.webp" alt="" width="720" height="720">Mars</a></li>
+        <li style="--d: 5150"><a href="/destination-titan" data-world="titan"><img src="/worlds/globe-titan.webp" alt="" width="720" height="720">Titan</a></li>
+        <li style="--d: 3474"><a href="/destination-moon" data-world="moon"><img src="/worlds/globe-moon.webp" alt="" width="720" height="720">Moon</a></li>
+        <li style="--d: 3122"><a href="/destination-europa" data-world="europa"><img src="/worlds/globe-europa.webp" alt="" width="720" height="720">Europa</a></li>
+      </ul>
+    </section>
+    <section class="table-wrap" tabindex="0" aria-label="Comparison of the four worlds">
+      <table class="compare">
+        <thead><tr><td></td><th scope="col">Moon</th><th scope="col">Mars</th><th scope="col">Europa</th><th scope="col">Titan</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Wide</th><td>3,474 km</td><td>6,779 km</td><td>3,122 km</td><td>5,150 km</td></tr>
+          <tr><th scope="row">Your weight there</th><td>17%</td><td>38%</td><td>13%</td><td>14%</td></tr>
+          <tr><th scope="row">Outside</th><td>-130 to 120 °C</td><td>-153 to 20 °C</td><td>-220 to -160 °C</td><td>-179 °C</td></tr>
+          <tr><th scope="row">Air</th><td>None</td><td>Under 1% of ours</td><td>Almost none</td><td>1.5 times ours</td></tr>
+          <tr><th scope="row">One day</th><td>29.5 days</td><td>24 h 39 min</td><td>3.5 days</td><td>15.9 days</td></tr>
+          <tr><th scope="row">Flight</th><td>3 days</td><td>9 months</td><td>2.7 years</td><td>6 years</td></tr>
+          <tr><th scope="row">A window every</th><td>Day</td><td>26 months</td><td>13 months</td><td>54 weeks</td></tr>
+          <tr><th scope="row">Go for</th><td>Earth in the sky</td><td>A desert you can walk</td><td>An eclipse every noon</td><td>Rain, rivers and seas</td></tr>
+          <tr><th scope="row">Fare</th><td><!--#fare moon--></td><td><!--#fare mars--></td><td><!--#fare europa--></td><td><!--#fare titan--></td></tr>
+        </tbody>
+      </table>
+    </section>
   </main>
-  
-  <!-- Footer -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="footer-content">
-      <div class="footer-section">
-        <h3>Stellar Voyages</h3>
-        <p class="ff-sans-normal" style="color: hsl(var(--clr-white) / 0.7); max-width: 30ch;">
-          Your gateway to the stars. Embark on an extraordinary journey through space with the pioneers of civilian space travel.
-        </p>
-        <div class="social-links">
-          <a href="https://twitter.com/stellarvoyages" aria-label="Twitter" title="Follow us on Twitter" target="_blank" rel="noopener">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
-            </svg>
-          </a>
-          <a href="https://instagram.com/stellarvoyages" aria-label="Instagram" title="Follow us on Instagram" target="_blank" rel="noopener">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
-          </a>
-          <a href="https://youtube.com/@stellarvoyages" aria-label="YouTube" title="Watch our videos" target="_blank" rel="noopener">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-      
-      <div class="footer-section">
-        <h3>Explore</h3>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="destination.html">Destinations</a></li>
-          <li><a href="crew.html">Crew</a></li>
-          <li><a href="technology.html">Technology</a></li>
-        </ul>
-      </div>
-      
-      <div class="footer-section">
-        <h3>Company</h3>
-        <ul>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#safety">Safety Standards</a></li>
-          <li><a href="#press">Press & Media</a></li>
-          <li><a href="mailto:hello@elizabethannstein.com">Contact Us</a></li>
-        </ul>
-      </div>
-      
-      <div class="footer-section">
-        <h3>Legal</h3>
-        <ul>
-          <li><a href="#terms">Terms of Service</a></li>
-          <li><a href="#privacy">Privacy Policy</a></li>
-          <li><a href="#cookies">Cookie Policy</a></li>
-          <li><a href="design-system.html">Design System</a></li>
-        </ul>
-      </div>
-    </div>
-    
-    <div class="footer-bottom">
-      <p>&copy; 2026 Stellar Voyages Space Tourism. Licensed to explore the cosmos.</p>
-      <p style="margin-top: 0.5rem; font-size: 0.75rem;">
-        Fictional Company • Portfolio Project • Built with Vanilla HTML, CSS & JavaScript
-      </p>
-      <p style="margin-top: 0.5rem; font-size: 0.7rem; opacity: 0.7;">
-        Planet textures: Moon &amp; Mars © <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> (CC BY 4.0);
-        Europa &amp; Titan maps are public-domain planetary survey data.
-      </p>
-    </div>
-  </footer>
-
-  <script src="enhancements.js" defer></script>
-  <script src="booking.js" defer></script>
-  <script src="faq.js" defer></script>
-  <script type="module" src="destination-planet.js"></script>
-  <script type="module" src="sentry.js"></script>
+  <!--#footer-->
+  <script type="module" src="/worlds.js"></script>
 </body>
 </html>

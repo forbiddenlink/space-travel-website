@@ -1,7 +1,7 @@
 {
   "name": "space-travel-website",
   "version": "1.0.0",
-  "description": "An immersive space tourism website showcasing destinations, crew members, and cutting-edge space technology. Built with HTML, CSS, and JavaScript.",
+  "description": "A fictional space travel company with a real timetable: planet positions, distances and launch windows calculated in the browser.",
   "main": "index.html",
   "type": "module",
   "scripts": {

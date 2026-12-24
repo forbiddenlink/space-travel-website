@@ -2,15 +2,95 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="0; url=./destination.html">
-  <link rel="canonical" href="%SITE_URL%/destination">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
-  <title>Destinations — Stellar Voyages</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mars: one window every 26 months | Stellar Voyages</title>
+  <meta name="description" content="Mars flights leave once every 26 months. See the next three windows, which arrivals land in dust season, and what a day on Mars is like.">
+  <link rel="canonical" href="%SITE_URL%/destination-mars">
+  <!--#head-->
 </head>
-<body>
-  <p>Redirecting to <a href="./destination.html">Destinations</a>&hellip;</p>
-  <script>location.replace('./destination.html');</script>
-  <script type="module" src="sentry.js"></script>
+<body class="world" data-world="mars">
+  <!--#header /destination-->
+  <main id="main">
+    <section class="scene" data-world="mars">
+      <picture>
+        <source media="(max-width: 760px)" srcset="/worlds/tall-mars-720.webp 720w, /worlds/tall-mars-1080.webp 1080w" sizes="100vw">
+        <img src="/worlds/hero-mars-1440.webp" srcset="/worlds/hero-mars-1440.webp 1440w, /worlds/hero-mars-2400.webp 2400w" sizes="100vw" alt="Mars filling the right of the view, with dark plains and a pale rim of air" width="2400" height="1350" fetchpriority="high">
+      </picture>
+      <div class="copy">
+        <h1>Mars</h1>
+        <p class="lead">A desert with a 24-hour clock and a blue sunset.</p>
+      </div>
+    </section>
+
+    <section class="leaving">
+      <div>
+        <h2>Miss it and wait 26 months</h2>
+        <p>Earth laps Mars once every 26 months. That is the only time the short way there is open.</p>
+      </div>
+      <ol id="windows">
+<!--#departures mars-->
+      </ol>
+    </section>
+
+    <section>
+      <h2>A day you already know</h2>
+      <p style="margin-top: 1rem">A Mars day is 24 hours and 39 minutes. Your body clock hardly notices.</p>
+      <ol class="hours">
+        <li><b>06:00</b>Frost on the ground, about -75 °C. It is gone soon after sunrise.</li>
+        <li><b>12:00</b>Up to 20 °C at your boots near the equator, and close to freezing at your head.</li>
+        <li><b>18:00</b>Sunset. The sky is butterscotch all day, then turns blue around the Sun.</li>
+        <li><b>24:00</b>Thirty-nine extra minutes before the date changes. The crew calls it the long midnight.</li>
+      </ol>
+    </section>
+
+    <section class="dust">
+      <div>
+        <h2>Pick your weather two years ahead</h2>
+        <p>Mars swings closest to the Sun in southern spring and summer. The ground warms, the wind lifts, and some years dust covers the whole planet for weeks. Your arrival date decides which half of the year you get.</p>
+        <ol id="dust-list">
+<!--#dust-list-->
+        </ol>
+      </div>
+      <div id="dust-ring"><!--#dust-ring--></div>
+    </section>
+
+    <section class="feel">
+      <h2>A little over a third of your weight</h2>
+      <div>
+        <p>After nine months in the ring your legs already know Mars. The Meridian spins at the rate that gives Mars weight, so day one is for walking.</p>
+        <p>You can jump well over a metre. Coming down takes long enough to regret it.</p>
+        <label class="weigh">If you weigh <input type="number" id="weight" value="70" min="1" max="300" inputmode="numeric"> kg at home, the scale here reads <output id="weight-there" for="weight"></output></label>
+      </div>
+    </section>
+
+    <section class="pair">
+      <div>
+        <h2>What can go wrong</h2>
+        <ul>
+          <li><strong>A dust storm.</strong> The wind hardly pushes, because the air is under 1% as thick as ours. The dark is the problem: it can last for weeks.</li>
+          <li><strong>The soil.</strong> It carries perchlorate salts, which are bad for you. Suits stay in the airlock.</li>
+          <li><strong>Bad news from home.</strong> A message takes 3 to 22 minutes each way. You cannot have a phone call.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What to pack</h2>
+        <ul>
+          <li><strong>Nine months of reading.</strong> Then nine more, and the stay between them.</li>
+          <li><strong>Something that smells of home.</strong> The base smells of filters and warm plastic.</li>
+          <li><strong>A paper calendar.</strong> Mars days and Earth dates drift apart by a day every five weeks or so.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="fare">
+      <div>
+        <h2>Nine months out</h2>
+        <p>From <!--#fare mars--> each. Fares are as fictional as the ship.</p>
+      </div>
+      <a class="button" href="/ticket?to=mars">Get a ticket</a>
+    </section>
+  </main>
+  <!--#footer-->
+  <script type="module" src="/world.js"></script>
 </body>
 </html>

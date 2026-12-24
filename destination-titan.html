@@ -2,15 +2,95 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="0; url=./destination.html">
-  <link rel="canonical" href="%SITE_URL%/destination">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
-  <title>Destinations — Stellar Voyages</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titan: rain, rivers and an orange sky | Stellar Voyages</title>
+  <meta name="description" content="Titan is a moon of Saturn with thick air, methane rain and seas. See the next departures and follow the slow way down through the haze.">
+  <link rel="canonical" href="%SITE_URL%/destination-titan">
+  <!--#head-->
 </head>
-<body>
-  <p>Redirecting to <a href="./destination.html">Destinations</a>&hellip;</p>
-  <script>location.replace('./destination.html');</script>
-  <script type="module" src="sentry.js"></script>
+<body class="world" data-world="titan">
+  <!--#header /destination-->
+  <main id="main">
+    <section class="scene" data-world="titan">
+      <picture>
+        <source media="(max-width: 760px)" srcset="/worlds/tall-titan-720.webp 720w, /worlds/tall-titan-1080.webp 1080w" sizes="100vw">
+        <img src="/worlds/hero-titan-1440.webp" srcset="/worlds/hero-titan-1440.webp 1440w, /worlds/hero-titan-2400.webp 2400w" sizes="100vw" alt="Titan, a smooth orange ball of haze, with ringed Saturn in the distance" width="2400" height="1350" fetchpriority="high">
+      </picture>
+      <div class="copy">
+        <h1>Titan</h1>
+        <p class="lead">A moon of Saturn, and the only other place we know with rain, rivers and seas.</p>
+      </div>
+    </section>
+
+    <section class="leaving">
+      <div>
+        <h2>Six years there</h2>
+        <p>A window opens about every 54 weeks. The wait is short. The flight is not.</p>
+      </div>
+      <ol id="windows">
+<!--#departures titan-->
+      </ol>
+    </section>
+
+    <section class="descent">
+      <h2>The way down takes two and a half hours</h2>
+      <ol>
+        <li><b>500 km</b><p>Black sky, ringed Saturn, and a thin blue line of air below. This is the last time you see Saturn.</p></li>
+        <li><b>150 km</b><p>The parachute opens in orange haze. It is the same sort of stuff as city smog, and it goes all the way round the moon.</p></li>
+        <li><b>30 km</b><p>The haze thins and the ground appears: pale hills, dark channels, a shoreline.</p></li>
+        <li><b>10 km</b><p>The air is now thicker than at home. You drift down slowly under the parachute.</p></li>
+        <li><b>0 km</b><p>A soft landing on damp sand made of ice. It is -179 °C, and the light is dim and orange.</p></li>
+      </ol>
+    </section>
+
+    <section class="feel">
+      <h2>You could fly here</h2>
+      <div>
+        <p>The air is over four times as dense as ours and you weigh a seventh as much. With a big enough pair of wings, your arms should be able to do the work.</p>
+        <p>You need no pressure suit, only a very warm one and a mask. The air pushes on you about as hard as water does at the bottom of a deep pool.</p>
+        <label class="weigh">If you weigh <input type="number" id="weight" value="70" min="1" max="300" inputmode="numeric"> kg at home, the scale here reads <output id="weight-there" for="weight"></output></label>
+      </div>
+    </section>
+
+    <section class="pair">
+      <div>
+        <h2>What can go wrong</h2>
+        <ul>
+          <li><strong>Cold.</strong> A torn glove is an emergency. Two people check every suit.</li>
+          <li><strong>Rain.</strong> Methane drops grow large and fall slowly, about as fast as snow. Rivers can rise from storms you never saw.</li>
+          <li><strong>Homesickness.</strong> A message takes over an hour each way. Write letters, not chats.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What to pack</h2>
+        <ul>
+          <li><strong>Six years of birthdays.</strong> Wrap them before you leave.</li>
+          <li><strong>A head torch.</strong> Noon is dim, and the nights last eight days.</li>
+          <li><strong>No matches needed.</strong> The rain is fuel, but there is no oxygen for it to burn in.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>One day lasts sixteen of ours</h2>
+      <p style="margin-top: 1rem">Titan turns once every 15 days and 22 hours. Under the haze, morning takes a day to arrive.</p>
+      <ol class="hours">
+        <li><b>Day 1</b>The dark turns brown, then orange. There is no sunrise to see.</li>
+        <li><b>Day 4</b>Noon. Dim, orange, and from every direction at once.</li>
+        <li><b>Day 8</b>Evening by the sea. The liquid is so flat that radar found ripples only a millimetre or so high.</li>
+        <li><b>Day 12</b>Midnight. No stars, no Saturn, and nearly the same temperature as noon.</li>
+      </ol>
+    </section>
+
+    <section class="fare">
+      <div>
+        <h2>Bring someone you like</h2>
+        <p>From <!--#fare titan--> each. Fares are as fictional as the ship.</p>
+      </div>
+      <a class="button" href="/ticket?to=titan">Get a ticket</a>
+    </section>
+  </main>
+  <!--#footer-->
+  <script type="module" src="/world.js"></script>
 </body>
 </html>

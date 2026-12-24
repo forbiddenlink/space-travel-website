@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Moon: three days away, any day | Stellar Voyages</title>
+  <meta name="description" content="Fly to the Moon in three days. What one-sixth weight feels like, how a day there lasts a month, and what Earth looks like from the ground.">
+  <link rel="canonical" href="%SITE_URL%/destination-moon">
+  <!--#head-->
+</head>
+<body class="world" data-world="moon">
+  <!--#header /destination-->
+  <main id="main">
+    <section class="scene" data-world="moon">
+      <picture>
+        <source media="(max-width: 760px)" srcset="/worlds/tall-moon-720.webp 720w, /worlds/tall-moon-1080.webp 1080w" sizes="100vw">
+        <img src="/worlds/hero-moon-1440.webp" srcset="/worlds/hero-moon-1440.webp 1440w, /worlds/hero-moon-2400.webp 2400w" sizes="100vw" alt="The cratered edge of the Moon with a small blue Earth above it" width="2400" height="1350" fetchpriority="high">
+      </picture>
+      <div class="copy">
+        <h1>Moon</h1>
+        <p class="lead">Three days away, and home stays in view the whole time.</p>
+      </div>
+    </section>
+
+    <section class="leaving">
+      <div>
+        <h2>Leave any day</h2>
+        <p>The Moon goes where Earth goes, so there is no window to wait for.</p>
+      </div>
+      <ol id="windows">
+<!--#departures moon-->
+      </ol>
+    </section>
+
+    <section class="earthrise">
+      <div>
+        <h2>Earth never sets</h2>
+        <p>The Moon keeps one face turned to us. From that side Earth hangs in one spot in the sky, almost four times as wide as the Moon looks from home. It turns once a day and goes through a full set of phases each month.</p>
+        <p><label for="stay">Move through your stay</label></p>
+        <input type="range" id="stay" min="0" max="29" value="9">
+        <output id="phase-line" for="stay">Earth is full when the Moon is new, and new when the Moon is full.</output>
+      </div>
+      <div class="earth-phase">
+        <img src="/worlds/globe-earthfull.webp" alt="" width="720" height="720" loading="lazy">
+        <svg viewBox="-6 -6 112 112" aria-hidden="true"><path id="shadow" d="" fill="#0a0f1c" fill-opacity="0.93"/></svg>
+      </div>
+    </section>
+
+    <section class="feel">
+      <h2>You weigh a sixth. You still have all your mass.</h2>
+      <div>
+        <p>Lifting is easy. Stopping is hard. A run turns into a lope after three steps, and a corner taken at home speed ends in the dust.</p>
+        <p>Most people find their stride by the second day. The first staircase is the best part: take it four steps at a time.</p>
+        <label class="weigh">If you weigh <input type="number" id="weight" value="70" min="1" max="300" inputmode="numeric"> kg at home, the scale here reads <output id="weight-there" for="weight"></output></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>One day lasts a month</h2>
+      <p style="margin-top: 1rem">Sunrise to sunrise takes 29.5 Earth days, so you will sleep and wake to a clock.</p>
+      <ol class="hours">
+        <li><b>Day 1</b>Sunrise. Every pebble throws a shadow metres long. This is the time for photographs.</li>
+        <li><b>Day 8</b>Noon. The ground reaches about 120&nbsp;°C and Earth is a dark disc beside the Sun.</li>
+        <li><b>Day 15</b>Sunset takes about an hour. The sky was black already, so only the ground changes.</li>
+        <li><b>Day 22</b>Midnight, about -130&nbsp;°C outside. A full Earth lights the ground well enough to walk by.</li>
+      </ol>
+    </section>
+
+    <section class="pair">
+      <div>
+        <h2>What can go wrong</h2>
+        <ul>
+          <li><strong>Dust.</strong> It is ground glass that has never been worn smooth. It gets into seals, lungs and zips.</li>
+          <li><strong>A solar storm.</strong> There is no air and no magnetic field above you. You may spend a night in the shelter.</li>
+          <li><strong>Your sense of distance.</strong> With no haze, a hill 10 km away looks like a hill 1 km away. Follow the markers.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What to pack</h2>
+        <ul>
+          <li><strong>An eye mask.</strong> The Sun stays up for two weeks.</li>
+          <li><strong>Socks you like.</strong> You will wear the same boots every day.</li>
+          <li><strong>A long lens.</strong> Your home town fits in the frame, weather permitting.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="fare">
+      <div>
+        <h2>Three days there, three days back</h2>
+        <p>From <!--#fare moon--> each. Fares are as fictional as the ship.</p>
+      </div>
+      <a class="button" href="/ticket?to=moon">Get a ticket</a>
+    </section>
+  </main>
+  <!--#footer-->
+  <script type="module" src="/world.js"></script>
+</body>
+</html>

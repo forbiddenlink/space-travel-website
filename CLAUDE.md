@@ -1,17 +1,15 @@
 # space-travel-website
 
-A cinematic, portfolio-grade space tourism site (destinations, crew, technology) built with
-vanilla HTML/CSS/JS (no UI framework) plus Vite and Three.js. Signature feature: a draggable
-interactive 3D planet on the destination pages (a WebGL nebula script, `shader-bg.js`, exists but
-no page loads it), with progressive enhancement and reduced-motion fallbacks.
+Stellar Voyages: a fictional space travel company with a real timetable. A date control drives an
+orbit map, distances, signal delays and launch windows for the Moon, Mars, Europa and Titan.
+Vanilla HTML/CSS/JS (no UI framework) plus Vite and Three.js.
 
 ## Stack
 
 - Vite 8, Vitest 4 (jsdom), Biome 2 (lint + format), Three.js 0.186
-- No framework, no TypeScript. Multi-page app: each page is a standalone HTML file wired
-  through `vite.config.js` `rollupOptions.input` (index, destination, crew, technology,
-  design-system, 404, plus per-item sub-pages like `destination-mars.html`, `crew-pilot.html`).
-- Node >=18. Package manager: pnpm (pnpm-lock.yaml present; README's `npm install` is stale).
+- No framework, no TypeScript. Multi-page app: every root `*.html` file is a page, and
+  `vite.config.js` finds them itself.
+- Node >=18. Package manager: pnpm (pnpm-lock.yaml present).
 
 ## Commands
 
@@ -29,21 +27,19 @@ pnpm audit        # pnpm audit --audit-level high (alias: pnpm security)
 
 ## Layout
 
-- Root-level `*.html` pages (`index.html`, `destination.html`, `crew.html`, etc.) each pull in
-  their own `.js`/`.css` (e.g. `booking.js`/`booking.css`, `cinematic.js`/`cinematic.css`).
-- `data.json` - content for destinations, crew, and technology sections.
-- `assets/` - images (PNG + WebP pairs) organized by section (`crew/`, `destination/`, `home/`,
-  `shared/`, `technology/`).
-- `__tests__/` - Vitest specs (currently `utils.test.js`).
-- `manifest.json`, `sw.js` - PWA manifest + service worker.
+- `shell.js` - fills `<!--#name arg-->` marks at build time: shared head, header, footer, and the
+  static board, so pages read without JavaScript.
+- `timetable.js` (orbits, windows), `sky.js` (phases, seasons), `views.js` (markup shared by build
+  and browser), `page-date.js` (the `?on=` date). No DOM access in the first three.
+- `home.js`, `world.js`, `worlds.js`, `crew.js`, `ticket.js`, `ship-model.js` - one per page type.
+- `site.css` - all styles and tokens. `public/worlds/` - rendered art from `scripts/art/`.
+- `docs/timetable-method.md` - the method and a source for each factual claim.
 - `.specter/` - local Specter tool state (graph/metadata cache), not project source.
 
 ## Conventions
 
-- Vanilla JS modules per concern: `navigation.js` (mobile menu), `tabs.js` (keyboard-accessible
-  tab panels), `enhancements.js` (scroll reveal, counters, ripples, image effects),
-  `shader-bg.js` (WebGL nebula background), `destination-planet.js` / `crew-portrait.js`
-  (Three.js interactive models), `countdown.js`, `faq.js`.
+- Every number in the copy traces to a formula or a source in `docs/timetable-method.md`. Add the
+  source when you add a fact.
 - No env vars used anywhere in this repo.
 - Biome enforces single quotes, no semicolons (ASI), trailing commas (ES5), 100-char lines.
 - Accessibility is a first-class concern: ARIA attributes, skip-to-content link, keyboard nav
@@ -56,7 +52,7 @@ change done; `pnpm check` also runs the full build.
 
 ## Gotchas
 
-- This is a static multi-page site, not a Next.js/React app - there is no router; new pages
-  must be added to `vite.config.js`'s `rollupOptions.input` or they will not be built into
-  `dist/`.
+- A file in `public/` silently replaces a root file with the same name. Keep one copy;
+  `__tests__/single-source.test.js` fails otherwise, and also checks links and image paths.
+- Retired URLs redirect in `vercel.json`. Bump `CACHE` in `public/sw.js` only to drop old caches.
 - `dist/` is committed-looking but is a build artifact; do not hand-edit it.

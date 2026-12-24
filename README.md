@@ -1,111 +1,71 @@
-# Space Tourism Website
+# Stellar Voyages
 
-A cinematic, portfolio-grade space tourism site: destinations, crew, and technology, built with
-vanilla HTML, CSS, and JavaScript (no UI framework) plus Vite and Three.js. Its signature
-feature is an interactive 3D planet you can drag to rotate on the destination pages, with
-progressive enhancement, accessibility, and reduced-motion fallbacks.
+A fictional space travel company with a real timetable. Pick a date and the site calculates where
+the planets are, how far each world is, and the next day a flight can leave for the Moon, Mars,
+Europa or Titan.
 
-Live: <https://space-travel-website-theta.vercel.app>. This is a fictional demo for a portfolio (the home page footer reads "Fictional Company • Portfolio Project"); there is no real booking or payment.
+Live: <https://space-travel-website-theta.vercel.app>. This is a portfolio project. The orbits are
+calculated; the company, crew, fares and tickets are not real, and nothing is sold or stored.
 
-## Features
+## Pages
 
-- Interactive destination, crew, and technology pages, each with tab navigation
-- Draggable Three.js 3D planet on destination pages (crossfades textures per tab, falls back to
-  flat PNG/WebP when reduced-motion is set or WebGL is unavailable)
-- A WebGL nebula background script (`shader-bg.js`, with a `#cosmic-bg` canvas on the home page) is in the repo, but no page currently loads the script
-- Accessible: semantic HTML, ARIA attributes, skip-to-content link, keyboard navigation
-  (Tab/Escape/Arrow keys), focus-visible states
-- Scroll reveal animations, animated counters, ripple effects, image hover effects
-- SEO: meta tags, Open Graph, Twitter Cards, `robots.txt`, `sitemap.xml`
-- PWA manifest + service worker
-- Multi-step booking modal, launch countdown, FAQ and testimonials sections on the home page (`booking.js`, `countdown.js`, `faq.js`, `testimonials.js`), all demo content
-- Dedicated design system page (`design-system.html`)
+- **Departures** (`index.html`): date control, orbit map, departures board, and a message that
+  takes as long as light does
+- **Worlds** (`destination.html`) and one page each for the Moon, Mars, Europa and Titan
+- **Crew** (`crew.html`): a watch rota that follows the real time in UTC
+- **Ship** (`technology.html`): a cutaway of the Meridian, and 3D models you can turn
+- **Ticket** (`ticket.html`): draws a boarding pass you can save as a picture
+- **Design system** (`design-system.html`)
+
+[How the timetable works](docs/timetable-method.md) covers the method, its limits and the sources.
 
 ## Stack
 
-- Vite 8, Vitest 4 (jsdom), Biome 2 (lint + format), Three.js 0.186
-- No framework, no TypeScript. Multi-page app: each page is a standalone HTML file wired
-  through `vite.config.js`'s `rollupOptions.input`.
-- Node >=18. Package manager: **pnpm** (`pnpm-lock.yaml` is the lockfile; there is no
-  `package-lock.json`).
+HTML, CSS and JavaScript with no framework, built with Vite 8. Three.js draws the 3D models and
+loads only when someone opens one. Vitest runs the tests and Biome does linting and formatting.
 
 ## Quickstart
 
+Needs Node 22 and pnpm.
+
 ```bash
 pnpm install
-pnpm dev          # vite dev server, http://localhost:5173
+pnpm dev          # http://localhost:5173
+pnpm check        # lint, tests and build
 ```
 
-No environment variables are used anywhere in this repo. The page heads include a PostHog analytics snippet with a public project key.
-
-## Scripts
-
-```bash
-pnpm dev          # vite dev server
-pnpm build        # vite build -> dist/
-pnpm preview      # preview production build
-pnpm test         # vitest (watch)
-pnpm test:run     # vitest run (single pass)
-pnpm biome:check  # lint + format check
-pnpm biome:fix    # lint + format, write
-pnpm check        # biome:check && test:run && build (full local gate)
-pnpm audit        # pnpm audit --audit-level high (alias: pnpm security)
-```
+There are no environment variables. The page head includes a PostHog snippet with a public key.
 
 ## Project structure
 
 ```
-space-travel-website/
-├── assets/                   # Images (PNG + WebP pairs), organized by section
-│   ├── crew/
-│   ├── destination/
-│   ├── home/
-│   ├── shared/
-│   └── technology/
-├── public/                   # Static files served as-is (robots.txt, sitemap.xml, textures)
-├── __tests__/                # Vitest specs
-├── index.html                # Home page
-├── destination.html          # Destinations page with tabs
-├── destination-*.html        # Individual destination pages
-├── crew.html                 # Crew page with tabs
-├── crew-*.html               # Individual crew member pages
-├── technology.html           # Technology page with tabs
-├── technology-*.html         # Individual technology pages
-├── design-system.html        # Design system showcase
-├── data.json                 # Content data (destinations, crew, technology)
-├── vite.config.js            # Vite configuration (page entry points)
-├── manifest.json             # PWA manifest
-└── sw.js                     # Service worker
+*.html            Pages. Vite builds every HTML file in the root.
+shell.js          Shared head, header and footer, and the timetable that shows without JavaScript
+timetable.js      Orbits, distances and launch windows
+sky.js            Earth's phases and Mars seasons
+views.js          HTML and SVG used by both the build and the browser
+home.js, world.js, worlds.js, crew.js, ticket.js, ship-model.js    One script per page type
+site.css          All styles and design tokens
+public/           Served as is: pictures, fonts, 3D models, service worker
+scripts/art/      Blender scripts for the pictures
+__tests__/        Vitest specs
 ```
 
-## Design system
-
-`design-system.html` showcases the color palette, typography, and components. See
-`docs/superpowers/specs/2026-07-25-cinematic-redesign-design.md` for the design direction the
-current visual layer (`cinematic.css`) implements.
+Keep one copy of each file. A file in `public/` replaces a root file with the same name, and a
+test fails if both exist.
 
 ## Accessibility
 
-WCAG-conscious: semantic HTML, ARIA labels/roles/attributes, skip-to-content link, keyboard
-navigation (Tab, Escape, Arrow keys), focus-visible states, `prefers-reduced-motion` fallbacks.
+Works by keyboard and without JavaScript for reading. Text colours pass 4.5:1, and a test checks
+them. With reduced motion switched on, nothing animates.
 
-## Credits and attribution
+## Credits
 
-Planet textures on the interactive 3D destination globe:
-
-- **Moon, Mars**: [Solar System Scope](https://www.solarsystemscope.com/textures/), licensed
-  CC BY 4.0.
-- **Europa**: public-domain Voyager and Galileo global mosaic.
-- **Titan**: public-domain Cassini global map.
-
-3D rendering by [Three.js](https://threejs.org). Typefaces: Bellefair, Barlow, and Barlow
-Condensed via Google Fonts.
+Moon, Mars, Earth, Jupiter and Saturn maps by
+[Solar System Scope](https://www.solarsystemscope.com/textures/), CC BY 4.0. The Europa map is a
+public-domain Voyager and Galileo mosaic. Typefaces: Saira, Instrument Sans and Geist Mono.
+3D models by [Three.js](https://threejs.org).
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-## More
-
-- [Design system](design-system.html): visual style guide and component showcase
-- [Contributing guidelines](CONTRIBUTING.md)

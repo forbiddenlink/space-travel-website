@@ -1,30 +1,19 @@
 # Stellar Voyages
 
-> A fictional space tourism website built as a portfolio project, with destination, crew and technology pages and an interactive draggable 3D planet.
+> A fictional space travel company with a real timetable. Pick a date and the site calculates where the planets are, how far each world is, and the next day a lowest-energy flight can leave.
 
-This is a demo built with vanilla HTML, CSS and JavaScript plus Vite and Three.js. The company is fictional and there is no real booking or payment.
+This is a portfolio project in HTML, CSS and JavaScript with Vite and Three.js. The company, crew, ship, fares and tickets are fictional. Orbits, distances, signal delays and launch windows are calculated from published orbital elements.
 
 ## Pages
-- [Home](https://space-travel-website-theta.vercel.app/): landing page with launch countdown, FAQ and testimonials (demo content)
-- [Destinations](https://space-travel-website-theta.vercel.app/destination): tabbed destination pages with an interactive 3D planet
-- [Crew](https://space-travel-website-theta.vercel.app/crew): the mission crew
-- [Technology](https://space-travel-website-theta.vercel.app/technology): the technology behind the voyages
-- [Design system](https://space-travel-website-theta.vercel.app/design-system): the site's colors, type and components
-
-## Destinations
-- [Mars](https://space-travel-website-theta.vercel.app/destination-mars): the Mars destination page
-- [Europa](https://space-travel-website-theta.vercel.app/destination-europa): the Europa destination page
-- [Titan](https://space-travel-website-theta.vercel.app/destination-titan): the Titan destination page
-
-## Crew
-- [Pilot](https://space-travel-website-theta.vercel.app/crew-pilot): the pilot's profile
-- [Engineer](https://space-travel-website-theta.vercel.app/crew-engineer): the engineer's profile
-- [Specialist](https://space-travel-website-theta.vercel.app/crew-specialist): the specialist's profile
-
-## Technology
-- [Launch vehicle](https://space-travel-website-theta.vercel.app/technology-vehicle): the launch vehicle
-- [Space capsule](https://space-travel-website-theta.vercel.app/technology-capsule): the space capsule
-- [Spaceport](https://space-travel-website-theta.vercel.app/technology-spaceport): the spaceport
+- [Departures](https://space-travel-website-theta.vercel.app/): the timetable, an orbit map and a date control
+- [Worlds](https://space-travel-website-theta.vercel.app/destination): the four worlds at the same scale, side by side
+- [Moon](https://space-travel-website-theta.vercel.app/destination-moon): leaves any day, with Earth's phases over a stay
+- [Mars](https://space-travel-website-theta.vercel.app/destination-mars): one window every 26 months, and which arrivals land in dust season
+- [Europa](https://space-travel-website-theta.vercel.app/destination-europa): a cut through the ice, to scale
+- [Titan](https://space-travel-website-theta.vercel.app/destination-titan): the way down through the haze
+- [Crew](https://space-travel-website-theta.vercel.app/crew): four people and who is on watch now
+- [Ship](https://space-travel-website-theta.vercel.app/technology): the Meridian, its launcher, launch site and capsule
+- [Ticket](https://space-travel-website-theta.vercel.app/ticket): make a boarding pass picture for a real window
 
 ## Optional
-- [Source code on GitHub](https://github.com/forbiddenlink/space-travel-website): repository and setup instructions
+- [Source code on GitHub](https://github.com/forbiddenlink/space-travel-website): repository, method and sources

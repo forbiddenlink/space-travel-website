@@ -2,15 +2,96 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="0; url=./destination.html">
-  <link rel="canonical" href="%SITE_URL%/destination">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
-  <title>Destinations — Stellar Voyages</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Europa: an ocean under the ice of a moon | Stellar Voyages</title>
+  <meta name="description" content="Europa is a moon of Jupiter with an ocean under its ice. See the next departures, a cut through the ice to scale, and what a day there is like.">
+  <link rel="canonical" href="%SITE_URL%/destination-europa">
+  <!--#head-->
 </head>
-<body>
-  <p>Redirecting to <a href="./destination.html">Destinations</a>&hellip;</p>
-  <script>location.replace('./destination.html');</script>
-  <script type="module" src="sentry.js"></script>
+<body class="world" data-world="europa">
+  <!--#header /destination-->
+  <main id="main">
+    <section class="scene" data-world="europa">
+      <picture>
+        <source media="(max-width: 760px)" srcset="/worlds/tall-europa-720.webp 720w, /worlds/tall-europa-1080.webp 1080w" sizes="100vw">
+        <img src="/worlds/hero-europa-1440.webp" srcset="/worlds/hero-europa-1440.webp 1440w, /worlds/hero-europa-2400.webp 2400w" sizes="100vw" alt="Europa, pale and crossed by dark cracks, with Jupiter behind it" width="2400" height="1350" fetchpriority="high">
+      </picture>
+      <div class="copy">
+        <h1>Europa</h1>
+        <p class="lead">A moon of Jupiter: smooth ice, no hills, and an ocean underneath that may hold twice Earth&#39;s water.</p>
+      </div>
+    </section>
+
+    <section class="leaving">
+      <div>
+        <h2>One window every 13 months</h2>
+        <p>Jupiter moves slowly, so Earth catches up with it a little later each year.</p>
+      </div>
+      <ol id="windows">
+<!--#departures europa-->
+      </ol>
+    </section>
+
+    <section>
+      <h2>Straight down</h2>
+      <p style="margin-top: 1rem">This drawing is to scale. The depths are best estimates: nobody has drilled it yet.</p>
+    </section>
+    <section class="ice" aria-label="A cut through the ice and the ocean">
+      <div class="layer top" style="top: 1.5%"><span>0 km</span><div><h3>The surface</h3><p>About -160 °C, and hard as granite. You land here and you stay under a roof.</p></div></div>
+      <div class="layer" style="top: 18.2%"><span>20 km</span><div><h3>The ice ends</h3><p>Below it is salt water, kept liquid by Jupiter&#39;s pull.</p></div></div>
+      <div class="layer" style="top: 27.4%"><span>31 km</span><div><h3>Earth&#39;s deepest trench would end here</h3><p>That much water, 11 km of it, is as deep as our oceans go.</p></div></div>
+      <div class="layer" style="top: 58.5%"><span>70 km</span><div><h3>Halfway</h3><p>No light has ever reached this water.</p></div></div>
+      <div class="layer" style="bottom: 1.5%"><span>120 km</span><div><h3>The sea floor</h3><p>Rock, and perhaps warm vents. On Earth, places like that are crowded with life.</p></div></div>
+    </section>
+
+    <section>
+      <h2>Eighty-five hours, one eclipse</h2>
+      <p style="margin-top: 1rem">Europa turns once every three and a half days. From the side that faces Jupiter, the planet never moves in the sky and is 23 times as wide as our Moon.</p>
+      <ol class="hours">
+        <li><b>Hour 0</b>Sunrise. The Sun is a fifth as wide as at home and gives about 4% of the light.</li>
+        <li><b>Hour 21</b>Noon, and it goes dark. The Sun slides behind Jupiter for almost three hours.</li>
+        <li><b>Hour 42</b>Sunset. Jupiter is half lit and brightening.</li>
+        <li><b>Hour 64</b>Midnight. A full Jupiter fills the window, storms and all.</li>
+      </ol>
+    </section>
+
+    <section class="feel">
+      <h2>You float down the stairs</h2>
+      <div>
+        <p>Gravity is a little less than the Moon&#39;s. Drop a cup from the table and you have a full second to catch it.</p>
+        <p>You will not feel the ice move, but it does. The whole shell rises and falls with every lap of Jupiter, and that flexing is what keeps the ocean from freezing.</p>
+        <label class="weigh">If you weigh <input type="number" id="weight" value="70" min="1" max="300" inputmode="numeric"> kg at home, the scale here reads <output id="weight-there" for="weight"></output></label>
+      </div>
+    </section>
+
+    <section class="pair">
+      <div>
+        <h2>What can go wrong</h2>
+        <ul>
+          <li><strong>Radiation.</strong> Jupiter traps it. A day outside without cover gives about 5.4 sieverts, which can kill. The base is dug into the ice for this reason.</li>
+          <li><strong>Cracks.</strong> The surface is split by ridges and faults, and some may still open.</li>
+          <li><strong>Impatience.</strong> The next window home is months away. Nobody has made it come sooner by asking.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What to pack</h2>
+        <ul>
+          <li><strong>Warm layers.</strong> The base is kept cool so it does not melt its way down.</li>
+          <li><strong>A hobby that needs a table.</strong> You will be indoors.</li>
+          <li><strong>Patience for photographs.</strong> You get one eclipse every three and a half days.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="fare">
+      <div>
+        <h2>Nearly three years out</h2>
+        <p>From <!--#fare europa--> each. Fares are as fictional as the ship.</p>
+      </div>
+      <a class="button" href="/ticket?to=europa">Get a ticket</a>
+    </section>
+  </main>
+  <!--#footer-->
+  <script type="module" src="/world.js"></script>
 </body>
 </html>

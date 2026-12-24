@@ -2,211 +2,103 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover the cutting-edge space technology: Launch vehicles, Spaceports, and Space capsules that make space tourism possible.">
-  <meta name="keywords" content="space technology, launch vehicle, spaceport, space capsule, rocket technology">
-  <meta name="author" content="Space Tourism">
-  <meta name="theme-color" content="#0B0D17">
-  
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="%SITE_URL%/technology">
-  <meta property="og:title" content="Technology - Stellar Voyages Space Tourism">
-  <meta property="og:description" content="Discover the cutting-edge space technology that makes space tourism possible.">
-  <meta property="og:image" content="%SITE_URL%/assets/og-image.png">
-
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="%SITE_URL%/technology">
-  <meta property="twitter:title" content="Technology - Stellar Voyages Space Tourism">
-  <meta property="twitter:description" content="Discover the cutting-edge space technology that makes space tourism possible.">
-  <meta property="twitter:image" content="%SITE_URL%/assets/og-image.png">
-
-  <link rel="icon" type="image/svg+xml" href="./assets/shared/logo.svg">
-
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
-  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside the Meridian: ring, shelter, launcher and capsule | Stellar Voyages</title>
+  <meta name="description" content="A cut through the Meridian, the ship on every route: a spinning ring with Mars weight, a water-walled shelter, the launcher that gets you up and the capsule that takes you down.">
   <link rel="canonical" href="%SITE_URL%/technology">
-  <link rel="manifest" href="./manifest.json">
-  
-  <!-- Preload critical assets -->
-  <link rel="preload" href="./assets/shared/logo.svg" as="image">
-  <link rel="preload" href="index.css" as="style">
-  <link rel="preload" href="./assets/technology/image-launch-vehicle-landscape.jpg" as="image">
-  
-  <!-- Self-hosted fonts -->
-  <link rel="preload" href="/fonts/saira-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/instrumentsans-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css">
-      
-  <!-- Our custom CSS -->
-  <link rel="stylesheet" href="index.css">
-  <link rel="stylesheet" href="booking.css">
-  <link rel="stylesheet" href="features.css">
-  <link rel="stylesheet" href="cinematic.css">
-  <title>Technology - Space Tourism</title>
-  <script src="navigation.js" defer></script>
-  <script src="tabs.js" defer></script>
-  <script src="transitions.js" defer></script>
-  <script src="utils.js" defer></script>
-  <!-- PostHog Analytics -->
-  <script>
-    !((t,e)=> {var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=(i,s,a)=> {function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=(t)=> {var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=()=> u.toString(1)+".people (stub)",o="init push capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)})(document,window.posthog||[]);
-    posthog.init('phc_y15r12flE4emZrCDkAh4upaz9c2O4yAKaZ8Hb5eIUlj',{api_host:'https://us.i.posthog.com', person_profiles: 'identified_only'})
-  </script>
+  <!--#head-->
 </head>
-<body class="technology">
-  <a class="skip-to-content" href="#main">Skip to content</a>
-  <div id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
-  <header class="primary-header flex">
-    <div>
-      <img src="./assets/shared/logo.svg" alt="space tourism logo" class="logo" width="48" height="48">
-    </div>
-    <button class="mobile-nav-toggle" aria-controls="primary-navigation" aria-expanded="false"><span class="sr-only">Menu</span></button>
-    <nav>
-        <ul id="primary-navigation" data-visible="false" class="primary-navigation underline-indicators flex">
-            <li><a class="ff-sans-cond uppercase text-white letter-spacing-2" href="index.html"><span aria-hidden="true">00</span>Home</a>
-            <li><a class="ff-sans-cond uppercase text-white letter-spacing-2" href="destination.html"><span aria-hidden="true">01</span>Destination</a>
-            <li><a class="ff-sans-cond uppercase text-white letter-spacing-2" href="crew.html"><span aria-hidden="true">02</span>Crew</a>
-            <li class="active"><a class="ff-sans-cond uppercase text-white letter-spacing-2" href="technology.html"><span aria-hidden="true">03</span>Technology</a>
-        </ul>
-    </nav>
-  </header>
-
-  <main id="main" class="grid-container grid-container--technology flow">
-    <h1 class="numbered-title"><span aria-hidden="true">03</span> Space launch 101</h1>
-
-    <div class="number-indicators flex" role="tablist" aria-label="technology list">
-      <button aria-selected="true" role="tab" aria-controls="vehicle-tab" data-image="vehicle-image" tabindex="0">1</button>
-      <button aria-selected="false" role="tab" aria-controls="spaceport-tab" data-image="spaceport-image" tabindex="-1">2</button>
-      <button aria-selected="false" role="tab" aria-controls="capsule-tab" data-image="capsule-image" tabindex="-1">3</button>
-    </div>
-
-    <!-- Launch vehicle -->
-    <article class="technology-info flow" id="vehicle-tab" tabindex="0" role="tabpanel">
-      <header class="flow flow--space-small">
-        <h2 class="fs-400 ff-serif uppercase">The terminology...</h2>
-        <p class="fs-700 uppercase ff-serif">Launch vehicle</p>
-      </header>
-      <p>A launch vehicle is the engine of the whole operation: a rocket-propelled system
-      built to carry payload from Earth's surface into orbit and beyond. Our WEB-X
-      carrier rocket leads the fleet in raw power. At 150 metres tall, it dominates
-      the pad long before ignition.</p>
-    </article>
-
-    <!-- Spaceport -->
-    <article hidden class="technology-info flow" id="spaceport-tab" tabindex="0" role="tabpanel">
-      <header class="flow flow--space-small">
-        <h2 class="fs-400 ff-serif uppercase">The terminology...</h2>
-        <p class="fs-700 uppercase ff-serif">Spaceport</p>
-      </header>
-      <p>A spaceport is exactly what it sounds like: dedicated launch infrastructure,
-      the seaport or airport equivalent for spacecraft. Ours sits on the Meridian Coast,
-      positioned to ride the Earth's rotation and squeeze every bit of extra velocity
-      out of liftoff.</p>
-    </article>
-
-    <!-- Space capsule -->
-    <article hidden class="technology-info flow" id="capsule-tab" tabindex="0" role="tabpanel">
-      <header class="flow flow--space-small">
-        <h2 class="fs-400 ff-serif uppercase">The terminology...</h2>
-        <p class="fs-700 uppercase ff-serif">Space capsule</p>
-      </header>
-      <p>A space capsule is a crewed spacecraft engineered for blunt-body reentry, no
-      wings required. It's where you'll live for the length of the flight, outfitted
-      with a space gym, cinema, and enough onboard amenities to make the trip feel
-      short.</p>
-    </article>
-
-    <picture id="vehicle-image">
-      <source srcset="assets/technology/image-launch-vehicle-portrait.jpg" media="(min-width: 45em)" width="515" height="527">
-      <img src="assets/technology/image-launch-vehicle-landscape.jpg" alt="launch vehicle" width="768" height="310" loading="eager" fetchpriority="high">
-    </picture>
-    <picture hidden id="spaceport-image">
-      <source srcset="assets/technology/image-spaceport-portrait.jpg" media="(min-width: 45em)" width="515" height="527">
-      <img src="assets/technology/image-spaceport-landscape.jpg" alt="spaceport" width="768" height="310" loading="lazy">
-    </picture>
-    <picture hidden id="capsule-image">
-      <source srcset="assets/technology/image-space-capsule-portrait.jpg" media="(min-width: 45em)" width="515" height="527">
-      <img src="assets/technology/image-space-capsule-landscape.jpg" alt="space capsule" width="768" height="310" loading="lazy">
-    </picture>
-    <!-- 3D model: takes over from the JPG poster when WebGL is available and motion is allowed -->
-    <div class="tech-stage" aria-hidden="true">
-      <canvas id="tech-canvas"></canvas>
-      <span class="planet-hint">drag to rotate</span>
-    </div>
+<body>
+  <!--#header /technology-->
+  <main id="main">
+    <section class="ship-head">
+      <h1>The Meridian</h1>
+      <p class="lead">Twelve people live here for up to six years. It never lands.</p>
+    </section>
+    <section class="section-drawing" tabindex="0" aria-label="Drawing of the ship" style="margin-top: 2rem">
+      <svg viewBox="0 0 1200 430" role="img" aria-label="Side view of the Meridian. From left to right: landing capsule, bridge, spinning ring, shelter, tanks and engine.">
+  <g fill="none" stroke="#e9e4d8" stroke-width="2" stroke-linejoin="round">
+    <path fill="#121a2e" d="M40 196c18-18 34-24 52-26l24-2v60l-24-2c-18-2-34-8-52-26z"/>
+    <path d="M92 170v56"/>
+    <path stroke="#7fc8e8" d="M104 168V110h-22v52M104 228v58h-22v-52"/>
+    <path fill="#1c2742" d="M116 182h24v32h-24z"/>
+    <path fill="#121a2e" d="M140 164h118l22 14v40l-22 14H140z"/>
+    <path stroke="#7fc8e8" d="M154 180h20v12h-20zM184 180h20v12h-20zM214 180h20v12h-20z"/>
+    <path d="M280 184h340M280 212h340"/>
+    <path d="M300 184l28 28 28-28 28 28 28-28 28 28 28-28 28 28 28-28 28 28 28-28 30 28" stroke="#5b6785"/>
+    <path fill="#1c2742" d="M384 172h52v52h-52z"/>
+    <path d="M402 172V92M418 172V92M402 224v80M418 224v80"/>
+    <rect x="362" y="42" width="96" height="50" rx="10" fill="#121a2e"/>
+    <rect x="362" y="304" width="96" height="50" rx="10" fill="#121a2e"/>
+    <path stroke="#ff6a2b" d="M362 80h96M362 316h96"/>
+    <path stroke="#7fc8e8" d="M374 54h14v14h-14zM398 54h14v14h-14zM422 54h14v14h-14zM374 328h14v14h-14zM398 328h14v14h-14zM422 328h14v14h-14z"/>
+    <path stroke="#2a3552" stroke-dasharray="3 7" d="M362 92v212M458 92v212"/>
+    <rect x="510" y="160" width="76" height="76" rx="14" fill="#0f4a66" stroke="#7fc8e8"/>
+    <rect x="526" y="176" width="44" height="44" rx="6" fill="#121a2e"/>
+    <circle cx="672" cy="198" r="54" fill="#121a2e"/><circle cx="780" cy="198" r="54" fill="#121a2e"/><circle cx="888" cy="198" r="54" fill="#121a2e"/>
+    <path stroke="#ff6a2b" d="M620 184h104M728 184h104M836 184h104"/>
+    <path fill="#1c2742" d="M942 176h76v44h-76z"/>
+    <path fill="#121a2e" d="M952 176l14-116h40l-14 116zM952 220l14 116h40l-14-116z"/>
+    <path d="M1018 184h32v28h-32z"/>
+    <path fill="#121a2e" d="M1050 186c26-2 44-14 62-36v96c-18-22-36-34-62-36z"/>
+  </g>
+  <g stroke="#aeb6c6"><path d="M62 226v162M210 232v156M410 354v34M548 236v152M780 252v136M986 336v52M1082 236v152"/></g>
+  <g text-anchor="middle"><text x="64" y="412">Landing capsule</text><text x="210" y="412">Bridge</text><text x="410" y="412">Spinning ring</text><text x="548" y="412">Shelter</text><text x="780" y="412">Tanks</text><text x="986" y="412">Radiators</text><text x="1082" y="412">Engine</text></g>
+</svg>
+    </section>
+    <section class="pair">
+      <div>
+        <h2>The ring</h2>
+        <p>Your cabin, the kitchen and the running track. It is 60 metres across and turns 3.4 times a minute, which presses you to the floor with the weight you would have on Mars. That is enough to keep soup in a bowl and your bones in good order.</p>
+      </div>
+      <div>
+        <h2>The shelter</h2>
+        <p>A small room inside the drinking water. Water stops the particles a solar storm throws out, so when the alarm sounds, all twelve of you go in and play cards until it passes. It has happened on every long flight.</p>
+      </div>
+      <div>
+        <h2>The bridge</h2>
+        <p>No spin here, so you float. One person is on watch day and night. Visitors are welcome from 10:00 to 12:00.</p>
+      </div>
+      <div>
+        <h2>Tanks and engine</h2>
+        <p>The engine runs for minutes at each end of the trip. In between, the ship coasts in silence along half an ellipse, the path drawn on the departures map.</p>
+      </div>
+    </section>
+    <section class="beside">
+      <div class="stage" id="launch-vehicle" data-model="launch-vehicle">
+        <img src="/worlds/ship-launch-vehicle.webp" alt="The Halyard rocket climbing, with four side boosters" width="1600" height="1200" loading="lazy">
+        <canvas tabindex="0" role="img" aria-label="Halyard in 3D. Drag it, or use the arrow keys, to turn it." hidden></canvas>
+      </div>
+      <div>
+        <h2>Halyard</h2>
+        <p>The Halyard carries you from the ground to the Meridian, waiting in orbit. It stands 162 metres tall, about half as tall again as the rocket that took the first crews to the Moon.</p>
+        <p>You are in orbit nine minutes after it lifts off.</p>
+      </div>
+    </section>
+    <section class="beside flip">
+      <div class="stage" id="spaceport" data-model="spaceport">
+        <img src="/worlds/ship-spaceport.webp" alt="The launch pad with its orange tower and a Halyard ready to fly" width="1600" height="1200" loading="lazy">
+        <canvas tabindex="0" role="img" aria-label="Meridian Coast in 3D. Drag it, or use the arrow keys, to turn it." hidden></canvas>
+      </div>
+      <div>
+        <h2>Meridian Coast</h2>
+        <p>The launch site sits near the equator, where the ground already moves east at 1,670 km/h. The Halyard gets that speed for free.</p>
+        <p>Guests stay in the village behind the dunes for three weeks before launch. You will practise getting out of a dark cabin until it bores you.</p>
+      </div>
+    </section>
+    <section class="beside">
+      <div class="stage" id="space-capsule" data-model="space-capsule">
+        <img src="/worlds/ship-space-capsule.webp" alt="The landing capsule with its solar panels open" width="1600" height="1200" loading="lazy">
+        <canvas tabindex="0" role="img" aria-label="Landing capsule in 3D. Drag it, or use the arrow keys, to turn it." hidden></canvas>
+      </div>
+      <div>
+        <h2>Landing capsule</h2>
+        <p>The only part that touches another world. It is 4.6 metres across, seats six and rides on the nose of the Meridian for the whole trip.</p>
+        <p>It makes two runs down and two runs back. The window seats go by lottery.</p>
+      </div>
+    </section>
   </main>
-
-  <!-- Footer -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="footer-content">
-      <div class="footer-section">
-        <h3>Stellar Voyages</h3>
-        <p class="ff-sans-normal" style="color: hsl(var(--clr-white) / 0.7); max-width: 30ch;">
-          Your gateway to the stars. Embark on an extraordinary journey through space with the pioneers of civilian space travel.
-        </p>
-        <div class="social-links">
-          <a href="https://twitter.com/stellarvoyages" aria-label="Twitter" title="Follow us on Twitter" target="_blank" rel="noopener">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
-            </svg>
-          </a>
-          <a href="https://instagram.com/stellarvoyages" aria-label="Instagram" title="Follow us on Instagram" target="_blank" rel="noopener">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
-          </a>
-          <a href="https://youtube.com/@stellarvoyages" aria-label="YouTube" title="Watch our videos" target="_blank" rel="noopener">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-      
-      <div class="footer-section">
-        <h3>Explore</h3>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="destination.html">Destinations</a></li>
-          <li><a href="crew.html">Crew</a></li>
-          <li><a href="technology.html">Technology</a></li>
-        </ul>
-      </div>
-      
-      <div class="footer-section">
-        <h3>Company</h3>
-        <ul>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#safety">Safety Standards</a></li>
-          <li><a href="#press">Press & Media</a></li>
-          <li><a href="mailto:hello@elizabethannstein.com">Contact Us</a></li>
-        </ul>
-      </div>
-      
-      <div class="footer-section">
-        <h3>Legal</h3>
-        <ul>
-          <li><a href="#terms">Terms of Service</a></li>
-          <li><a href="#privacy">Privacy Policy</a></li>
-          <li><a href="#cookies">Cookie Policy</a></li>
-          <li><a href="design-system.html">Design System</a></li>
-        </ul>
-      </div>
-    </div>
-    
-    <div class="footer-bottom">
-      <p>&copy; 2026 Stellar Voyages Space Tourism. Licensed to explore the cosmos.</p>
-      <p style="margin-top: 0.5rem; font-size: 0.75rem;">
-        Fictional Company • Portfolio Project • Built with Vanilla HTML, CSS & JavaScript
-      </p>
-    </div>
-  </footer>
-
-  <script src="enhancements.js" defer></script>
-  <script src="booking.js" defer></script>
-  <script src="faq.js" defer></script>
-  <script type="module" src="technology-model.js"></script>
-  <script type="module" src="sentry.js"></script>
+  <!--#footer-->
+  <script type="module" src="/ship-model.js"></script>
 </body>
-</html> 
+</html>
