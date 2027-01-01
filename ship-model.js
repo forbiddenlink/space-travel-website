@@ -42,7 +42,30 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && hasWebGL()) {
 
 async function boot(stage) {
   const [THREE, { OrbitControls }, { GLTFLoader }] = await Promise.all([
-    import('three'),
+    // Naming each export here lets the build drop the parts of three.js the page never uses.
+    import('three').then(
+      ({
+        ACESFilmicToneMapping,
+        Box3,
+        DirectionalLight,
+        Group,
+        HemisphereLight,
+        PerspectiveCamera,
+        Scene,
+        Vector3,
+        WebGLRenderer,
+      }) => ({
+        ACESFilmicToneMapping,
+        Box3,
+        DirectionalLight,
+        Group,
+        HemisphereLight,
+        PerspectiveCamera,
+        Scene,
+        Vector3,
+        WebGLRenderer,
+      })
+    ),
     import('three/addons/controls/OrbitControls.js'),
     import('three/addons/loaders/GLTFLoader.js'),
   ])
